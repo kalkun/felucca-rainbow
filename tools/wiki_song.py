@@ -2,7 +2,7 @@
 """A FOLLOW song from a Wikipedia article's score: tools/wiki_song.py LANG "Article title" [BLOCK] [NAME]
 Fetches the article's wikitext, renders its <score> (LilyPond) to MIDI with repeats written out, reads the tune back
 (the top note of the highest part), plays a score that repeats itself whole once, and moves it to fit the keys at OCT 0
-(F3 .. G5) with the fewest black keys. Prints the line for tools/lang/LANG.py's SONGS. Needs lilypond and mido
+(F3 .. G5) with the fewest black keys. Prints the line for tools/lang/LANG.py's SONGS, with the score's time signature. Needs lilypond and mido
 (pip install mido); only for adding songs, the build does not use it."""
 import glob
 import re
@@ -35,6 +35,14 @@ def lilypond(attrs, body):
     top = re.findall(r'\\language\s+"[a-z]+"', body)
     body = re.sub(r'\\language\s+"[a-z]+"', "", body)
     return "\n".join(top) + "\n\\score { " + body + "\n\\layout { } \\midi { } }\n"
+
+
+def time_sig(midi_path):
+    for tr in mido.MidiFile(midi_path).tracks:
+        for msg in tr:
+            if msg.type == "time_signature":
+                return f"{msg.numerator}/{msg.denominator}"
+    return "4/4"
 
 
 def tune(midi_path):
@@ -75,9 +83,10 @@ def main(lang, title, block=0, name=None):
         if not mids:
             raise SystemExit(f"wiki_song: {title}: LilyPond made no MIDI")
         sh, seq = fit(tune(mids[0]))
+        ts = time_sig(mids[0])
     moved = f", moved {sh:+d}" if sh else ""
     print(f"    # {title} ({lang}.wikipedia.org, its score{moved})")
-    print(f'    ("{name or title.upper()[:14]}", "{" ".join(NAMES[x % 12] + str(x // 12 - 1) for x in seq)}"),')
+    print(f'    ("{name or title.upper()[:14]}", "{" ".join(NAMES[x % 12] + str(x // 12 - 1) for x in seq)}", "{ts}"),')
 
 
 if __name__ == "__main__":

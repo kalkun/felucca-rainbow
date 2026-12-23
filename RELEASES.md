@@ -21,6 +21,25 @@ website, the installer and the browser version, and makes a GitHub release with 
 - FOLLOW has Für Elise, in every language, with a ladybug for its picture. It's the opening everybody knows, Beethoven's
   right hand only, from the score on Wikipedia. It sits with the German songs and has the German flag in the other
   versions.
+- And Hjulene på bussen (BUSSEN), the way kids sing it today, with the school bus. Its tune is older than the bus:
+  "Nancy Dawson", from London in the 1700s.
+- And Sankta Lucia, with a firefly to carry the light. The tune came from Naples in 1849.
+- Four Polish songs, in every language, with a Polish flag: Wlazł kotek (a kitten climbed the fence), and the carols Lulajże
+  Jezuniu, Przybieżeli do Betlejem and Dzisiaj w Betlejem. They're at the end of the list, one press of ARP back from the
+  first song.
+- The Norwegian songs come right after the Danish ones now.
+- FOLLOW shows the song on the staff now, 8 notes at a time, from before the first key. A dot goes over each note
+  played, a little arrow blinks over the next one, and the notes slide along as your kid plays.
+- A song gets a little harder each time through. The first round lights the keys. The second doesn't, but the big letter
+  still says which note is next. From the third on the letter is gone too, and your kid has just the notes to read, with
+  the arrow over the next one. YAY! comes up at the end of every round.
+- ARP goes back to the song before, and SEQ still goes to the next. Press one and then the other to get the same song
+  from the top with its keys lit again. That means no SPARKLE in FOLLOW.
+- And each song shows its own time signature next to the clef, big and bold like in print: 3/4 for Happy Birthday, 6/8
+  for Row Your Boat, 4/4 for Twinkle. Nearly all are from the songs' scores on Wikipedia. The Brazilian songs don't
+  show one yet.
+- No more cheer at the end of a song in FOLLOW. The last note gets to ring out. The confetti and the star are still
+  there.
 
 ## 19 · Snowman · December 19, 2026
 

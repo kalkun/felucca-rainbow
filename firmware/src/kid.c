@@ -9,7 +9,8 @@
  *   ALGORITHM   how the keys play, a step a turn, each with a picture: 1 FRIEND, 3 FRIENDS (a key plays the major
  *               chord built on it, black keys too), STRUM (an Omnichord: black keys pick a chord, white keys strum it), ACCORDION (a black key plays
  *               its chord, white keys their own notes), GUESS (an ear game: a friend sings a note,
- *               the child finds it), FOLLOW (songs to learn: the next key lights, SEQ the next song). Keys held together
+ *               the child finds it), FOLLOW (songs to learn: the next key lights, SEQ the next song, ARP the one before;
+ *               the second time through no key lights, the third the next letter is gone too). Keys held together
  *               show their letters in their colours and the chord's name
  *   SELECT      the beat slower / faster
  *   KNOB 1      big / small: the octave (low notes, a big friend; high notes, a small one); OCT- / OCT+ too
@@ -23,7 +24,7 @@
  *               friend shakes, turns round, droops and dozes, shrinks, grows, turns to ice, and the rest
  *   PLAY        the beat: drums (track 4) and a bass line in key (track 2), the friend dances to it; SEQ: the next
  *               of eleven beats
- *   ARP         sparkle: a held key plays up and down
+ *   ARP         sparkle: a held key plays up and down (FOLLOW: the song before)
  *   REC         the next sky (rainbow, stars, hearts, bubbles, flowers, confetti, clouds, snow, leaves, desert), with
  *               confetti
  *   HOME        a surprise friend
@@ -41,8 +42,8 @@
  *               together (kept over power-off)
  *   HOME held 1 s, then PRESETS   the grown-ups' LOOK-ALIKES: left shows original stand-ins for the friends drawn
  *               after TV and film characters (the same sounds), right the originals (kept over power-off)
- *   HOME held 1 s, then SEQ / REC FOLLOW's FAVORITES: SEQ goes through every song, REC puts a heart on it or takes
- *               it off; then SEQ alone goes through the hearted songs only (all of them while none is), kept over power-off
+ *   HOME held 1 s, then SEQ / REC FOLLOW's FAVORITES: SEQ (ARP: back) goes through every song, REC puts a heart on it or
+ *               takes it off; then SEQ alone goes through the hearted songs only (all of them while none is), kept over power-off
  * MASTER is capped at that level (the default is about half) for small ears, and the output limiter's ceiling
  * follows it, so an effect cannot make the toy louder than a plain note (kid_master). Everything else (USB, MIDI,
  * the editor, the web installer) works as in the full Felucca.
@@ -470,6 +471,7 @@ static const uint8_t KID_FONT[][7] = {
     {0x06, 0x08, 0x10, 0x1E, 0x11, 0x11, 0x0E}, {0x00, 0x00, 0x00, 0x00, 0x00, 0x0C, 0x0C},   /* 6 . number: 4.1) */
     {0x00, 0x04, 0x04, 0x1F, 0x04, 0x04, 0x00},                                               /* + (HIGH OR LOW's OCT+) */
     {0x10, 0x10, 0x10, 0x16, 0x19, 0x12, 0x1C},                                               /* b: the flat sign */
+    {0x08, 0x0A, 0x0C, 0x18, 0x08, 0x08, 0x0F}, {0x04, 0x00, 0x1F, 0x02, 0x04, 0x08, 0x1F},   /* \x9B L stroke, \x9C Z dot (the Polish songs) */
 };
 #define KID_GLYPH_FLAT 69
 #define KID_GLYPH_N ((int32_t)(sizeof KID_FONT / sizeof KID_FONT[0]))
@@ -483,6 +485,8 @@ static int32_t kid_glyph_of(char c)
 #endif
     if ((uint8_t)c >= 0x80u && (uint8_t)c <= 0x9Au)               /* (an accented capital: a translated build) */
         return 37 + ((uint8_t)c - 0x80);
+    if ((uint8_t)c == 0x9Bu || (uint8_t)c == 0x9Cu)               /* (Polish: after the flat sign) */
+        return KID_GLYPH_FLAT + 1 + ((uint8_t)c - 0x9B);
     if (c == 'b')                                                 /* (the flat sign: a lower-case b, nothing else is) */
         return KID_GLYPH_FLAT;
     return c == '1' ? 26 : c == '3' ? 27 : c == '#' ? 28 : c == '!' ? 29 : c == '5' ? 30 : c == '8' ? 31 : c == '-' ? 32 : c == '?' ? 33 : c == '7' ? 34 : c == '9' ? 35 : c == '4' ? 36 :
@@ -568,6 +572,8 @@ static struct {
                                                                              * new pair wanted */
     uint32_t h_ms, h_yes_ms, h_try_ms;
     uint32_t f_done_ms;
+    uint8_t f_round;                    /* FOLLOW: the times the song was played through. 0: the next key lights; 1: no key
+                                         * lights, the band has the next note's letter; 2: the staff alone to read */
     uint8_t c_lesson, c_pos, c_ok, c_beat;   /* CHORDS: the lesson, its chord, played this bar, the bass is the lesson's */
     uint32_t c_held, c_yes_ms;          /* .. the keys held when last looked, the last YES */
     int8_t oct;                         /* -2 .. 2: song.octave; the friend's size follows */
@@ -675,7 +681,7 @@ _Static_assert(sizeof(kp_friend_t) % 4u == 0u, "pack friends stay aligned in fla
 
 /* the byte for each letter from \200 up in this build's font (KID_CP: gen_kid_lang.py writes a kana or Cyrillic
  * build's own), to draw a pack friend's name */
-static const uint16_t KID_CP[] = {0xC1, 0xC0, 0xC2, 0xC3, 0xC7, 0xC9, 0xCA, 0xCD, 0xD3, 0xD4, 0xD5, 0xDA, 0xC8, 0xCB, 0xCE, 0xCF, 0xCC, 0xD1, 0xD2, 0xD9, 0xDB, 0xDC, 0xC4, 0xD6, 0xC5, 0xC6, 0xD8};   /* KID_CP */
+static const uint16_t KID_CP[] = {0xC1, 0xC0, 0xC2, 0xC3, 0xC7, 0xC9, 0xCA, 0xCD, 0xD3, 0xD4, 0xD5, 0xDA, 0xC8, 0xCB, 0xCE, 0xCF, 0xCC, 0xD1, 0xD2, 0xD9, 0xDB, 0xDC, 0xC4, 0xD6, 0xC5, 0xC6, 0xD8, 0x141, 0x17B};   /* KID_CP */
 
 static struct {
     uint8_t n;
@@ -948,7 +954,7 @@ static void kid_knobs(void)                       /* the knobs' state into the f
                                                   * YouTube: a chord game that played one note); 1 FRIEND keeps its slide) */
     t->p[P_LEVEL] = (int16_t)clamp(kid_snd(kid.fr)->level - (t->p[P_CHRD] ? 5 : 0), 0, 127);   /* (three voices:
                                                   * 2.5 dB down, about as loud as one: the loudness audit, RAINBOW.md) */
-    t->p[P_AMODE] = kid.arp ? 3 : 0;              /* UPDN */
+    t->p[P_AMODE] = kid.arp && kid.mode != KM_FOLLOW ? 3 : 0;   /* UPDN (FOLLOW: ARP picks the song, so no sparkle) */
     t->p[P_ARATE] = 2;                            /* 1/16 */
     {   /* ACCORDION with SPARKLE TUNE (ARP once): the black keys' chords on track 3, the friend's sound with no arp, so
          * the tune sparkles over steady chords; SPARKLE ALL (twice) arpeggiates them too (seq.c kb_accord_trk) */
@@ -1951,100 +1957,106 @@ static void kw_clear(void)
 #define K_F5 "\x19"
 #define K_FS5 "\x1a"
 #define K_G5 "\x1b"
-/* FOLLOW's songs (old ones, free to use), a note a key (K_*); each fits the keys at OCT 0 (F3 .. G5) */
-typedef struct { const char *name, *notes; uint8_t pic, flag; } kid_song_t;   /* pic: a friend's picture for the song
-                                                                     * (KID_PIC_*), so a child who can't read knows it;
-                                                                     * flag: where a song from another version is from */
+/* FOLLOW's songs (old ones, free to use), a note a key (K_*); each fits the keys at OCT 0 (F3 .. G5). time: its time
+ * signature as its score writes it, for the staff: the beats a bar, then the beat's note (0x34: 3/4, 0x68: 6/8; 0: not
+ * known yet, none shown) */
+#define KID_TIME(n, d) ((n) << 4 | (d))   /* a song's time signature: KID_TIME(3, 4) is 3/4 */
+typedef struct { const char *name, *notes; uint8_t time, pic, flag; } kid_song_t;   /* pic: a friend's picture for the
+                                                                     * song (KID_PIC_*), so a child who can't read knows
+                                                                     * it; flag: where a song from another version is from */
 enum { KID_FLAG_NONE, KID_FLAG_US, KID_FLAG_GB, KID_FLAG_FR, KID_FLAG_DE, KID_FLAG_ES, KID_FLAG_MX, KID_FLAG_IT,
-       KID_FLAG_BR, KID_FLAG_NL, KID_FLAG_SE, KID_FLAG_NO, KID_FLAG_DK, KID_FLAG_JP, KID_FLAG_RU };
+       KID_FLAG_BR, KID_FLAG_NL, KID_FLAG_SE, KID_FLAG_NO, KID_FLAG_DK, KID_FLAG_JP, KID_FLAG_RU, KID_FLAG_PL };
+/* the times: each from the score in a Wikipedia article on its song (one in another language where its own has none);
+ * JINGLE BELLS and the Russian songs from their score pictures there; FARMER IN DELL 6/8, CLEMENTINE and WE WISH YOU 3/4
+ * as song books print them (no score on Wikipedia) */
 static const kid_song_t KID_SONGS[] = {
     {"TWINKLE", K_C4 K_C4 K_G4 K_G4 K_A4 K_A4 K_G4 K_F4 K_F4 K_E4 K_E4 K_D4 K_D4 K_C4 K_G4 K_G4 K_F4 K_F4 K_E4 K_E4
                 K_D4 K_G4 K_G4 K_F4 K_F4 K_E4 K_E4 K_D4 K_C4 K_C4 K_G4 K_G4 K_A4 K_A4 K_G4 K_F4 K_F4 K_E4 K_E4 K_D4
-                K_D4 K_C4, KID_PIC_STAR},
+                K_D4 K_C4, KID_TIME(4, 4), KID_PIC_STAR},
     {"MARY", K_E4 K_D4 K_C4 K_D4 K_E4 K_E4 K_E4 K_D4 K_D4 K_D4 K_E4 K_G4 K_G4 K_E4 K_D4 K_C4 K_D4 K_E4 K_E4 K_E4
-             K_E4 K_D4 K_D4 K_E4 K_D4 K_C4, KID_PIC_SHEEP},
-    {"HOT CROSS BUNS", K_E4 K_D4 K_C4 K_E4 K_D4 K_C4 K_C4 K_C4 K_C4 K_C4 K_D4 K_D4 K_D4 K_D4 K_E4 K_D4 K_C4, KID_PIC_DONUT},
+             K_E4 K_D4 K_D4 K_E4 K_D4 K_C4, KID_TIME(4, 4), KID_PIC_SHEEP},
+    {"HOT CROSS BUNS", K_E4 K_D4 K_C4 K_E4 K_D4 K_C4 K_C4 K_C4 K_C4 K_C4 K_D4 K_D4 K_D4 K_D4 K_E4 K_D4 K_C4, KID_TIME(4, 4), KID_PIC_DONUT},
     {"ROW YOUR BOAT", K_C4 K_C4 K_C4 K_D4 K_E4 K_E4 K_D4 K_E4 K_F4 K_G4 K_C5 K_C5 K_C5 K_G4 K_G4 K_G4 K_E4 K_E4
-                      K_E4 K_C4 K_C4 K_C4 K_G4 K_F4 K_E4 K_D4 K_C4, KID_PIC_FISH},
+                      K_E4 K_C4 K_C4 K_C4 K_G4 K_F4 K_E4 K_D4 K_C4, KID_TIME(6, 8), KID_PIC_FISH},
     {"OLD MACDONALD", K_G4 K_G4 K_G4 K_D4 K_E4 K_E4 K_D4 K_B4 K_B4 K_A4 K_A4 K_G4 K_D4 K_G4 K_G4 K_G4 K_D4 K_E4
-                      K_E4 K_D4 K_B4 K_B4 K_A4 K_A4 K_G4, KID_PIC_PIG},
+                      K_E4 K_D4 K_B4 K_B4 K_A4 K_A4 K_G4, KID_TIME(4, 4), KID_PIC_PIG},
     {"FRERE JACQUES", K_C4 K_D4 K_E4 K_C4 K_C4 K_D4 K_E4 K_C4 K_E4 K_F4 K_G4 K_E4 K_F4 K_G4 K_G4 K_A4 K_G4 K_F4
-                      K_E4 K_C4 K_G4 K_A4 K_G4 K_F4 K_E4 K_C4 K_C4 K_G3 K_C4 K_C4 K_G3 K_C4, KID_PIC_BEAR},
+                      K_E4 K_C4 K_G4 K_A4 K_G4 K_F4 K_E4 K_C4 K_C4 K_G3 K_C4 K_C4 K_G3 K_C4, KID_TIME(4, 4), KID_PIC_BEAR},
     {"LONDON BRIDGE", K_G4 K_A4 K_G4 K_F4 K_E4 K_F4 K_G4 K_D4 K_E4 K_F4 K_E4 K_F4 K_G4 K_G4 K_A4 K_G4 K_F4 K_E4
-                      K_F4 K_G4 K_D4 K_G4 K_E4 K_C4, KID_PIC_TRAIN},
+                      K_F4 K_G4 K_D4 K_G4 K_E4 K_C4, KID_TIME(2, 4), KID_PIC_TRAIN},
     {"ODE TO JOY", K_E4 K_E4 K_F4 K_G4 K_G4 K_F4 K_E4 K_D4 K_C4 K_C4 K_D4 K_E4 K_E4 K_D4 K_D4 K_E4 K_E4 K_F4 K_G4
-                   K_G4 K_F4 K_E4 K_D4 K_C4 K_C4 K_D4 K_E4 K_D4 K_C4 K_C4, KID_PIC_PIANO_PAL},
+                   K_G4 K_F4 K_E4 K_D4 K_C4 K_C4 K_D4 K_E4 K_D4 K_C4 K_C4, KID_TIME(4, 4), KID_PIC_PIANO_PAL},
     {"JINGLE BELLS", K_E4 K_E4 K_E4 K_E4 K_E4 K_E4 K_E4 K_G4 K_C4 K_D4 K_E4 K_F4 K_F4 K_F4 K_F4 K_F4 K_E4 K_E4 K_E4
-                     K_E4 K_G4 K_G4 K_F4 K_D4 K_C4, KID_PIC_SNOWMAN},
+                     K_E4 K_G4 K_G4 K_F4 K_D4 K_C4, KID_TIME(4, 4), KID_PIC_SNOWMAN},
     {"HAPPY BIRTHDAY", K_G3 K_G3 K_A3 K_G3 K_C4 K_B3 K_G3 K_G3 K_A3 K_G3 K_D4 K_C4 K_G3 K_G3 K_G4 K_E4 K_C4 K_B3
-                       K_A3 K_F4 K_F4 K_E4 K_C4 K_D4 K_C4, KID_PIC_CUPCAKE},
+                       K_A3 K_F4 K_F4 K_E4 K_C4 K_D4 K_C4, KID_TIME(3, 4), KID_PIC_CUPCAKE},
     {"ITSY BITSY", K_G3 K_C4 K_C4 K_C4 K_D4 K_E4 K_E4 K_E4 K_D4 K_C4 K_D4 K_E4 K_C4 K_E4 K_E4 K_F4 K_G4 K_G4 K_F4
-                   K_E4 K_F4 K_G4 K_E4 K_C4 K_C4 K_D4 K_E4 K_E4 K_D4 K_C4 K_D4 K_E4 K_C4, KID_PIC_SPIDER},
+                   K_E4 K_F4 K_G4 K_E4 K_C4 K_C4 K_D4 K_E4 K_E4 K_D4 K_C4 K_D4 K_E4 K_C4, KID_TIME(6, 8), KID_PIC_SPIDER},
     {"YANKEE DOODLE", K_C4 K_C4 K_D4 K_E4 K_C4 K_E4 K_D4 K_G3 K_C4 K_C4 K_D4 K_E4 K_C4 K_B3 K_G3 K_C4 K_C4 K_D4
-                      K_E4 K_F4 K_E4 K_D4 K_C4 K_B3 K_G3 K_A3 K_B3 K_C4 K_C4, KID_PIC_PEACOCK},
+                      K_E4 K_F4 K_E4 K_D4 K_C4 K_B3 K_G3 K_A3 K_B3 K_C4 K_C4, KID_TIME(2, 4), KID_PIC_PEACOCK},
     {"OH SUSANNA", K_C4 K_D4 K_E4 K_G4 K_G4 K_A4 K_G4 K_E4 K_C4 K_D4 K_E4 K_E4 K_D4 K_C4 K_D4 K_C4 K_D4 K_E4 K_G4
-                   K_G4 K_A4 K_G4 K_E4 K_C4 K_D4 K_E4 K_E4 K_D4 K_D4 K_C4, KID_PIC_RANCHER},
-    {"AMAZING GRACE", K_G3 K_C4 K_E4 K_C4 K_E4 K_D4 K_C4 K_A3 K_G3 K_G3 K_C4 K_E4 K_C4 K_E4 K_D4 K_G4, KID_PIC_RAINBOW},
+                   K_G4 K_A4 K_G4 K_E4 K_C4 K_D4 K_E4 K_E4 K_D4 K_D4 K_C4, KID_TIME(2, 4), KID_PIC_RANCHER},
+    {"AMAZING GRACE", K_G3 K_C4 K_E4 K_C4 K_E4 K_D4 K_C4 K_A3 K_G3 K_G3 K_C4 K_E4 K_C4 K_E4 K_D4 K_G4, KID_TIME(3, 4), KID_PIC_RAINBOW},
     {"SILENT NIGHT", K_G4 K_A4 K_G4 K_E4 K_G4 K_A4 K_G4 K_E4 K_D5 K_D5 K_B4 K_C5 K_C5 K_G4 K_A4 K_A4 K_C5 K_B4 K_A4
                      K_G4 K_A4 K_G4 K_E4 K_A4 K_A4 K_C5 K_B4 K_A4 K_G4 K_A4 K_G4 K_E4 K_D5 K_D5 K_F5 K_D5 K_B4 K_C5
-                     K_E5 K_C5 K_G4 K_E4 K_G4 K_F4 K_D4 K_C4, KID_PIC_NIGHT_LIGHT},
+                     K_E5 K_C5 K_G4 K_E4 K_G4 K_F4 K_D4 K_C4, KID_TIME(6, 8), KID_PIC_NIGHT_LIGHT},
     {"JOY TO WORLD", K_C5 K_B4 K_A4 K_G4 K_F4 K_E4 K_D4 K_C4 K_G4 K_A4 K_A4 K_B4 K_B4 K_C5 K_C5 K_C5 K_B4 K_A4 K_G4
                      K_G4 K_F4 K_E4 K_C5 K_C5 K_B4 K_A4 K_G4 K_G4 K_F4 K_E4 K_E4 K_E4 K_E4 K_E4 K_E4 K_F4 K_G4 K_F4
-                     K_E4 K_D4 K_D4 K_D4 K_D4 K_D4 K_E4 K_F4 K_E4 K_D4 K_C4, KID_PIC_ROCKET},
+                     K_E4 K_D4 K_D4 K_D4 K_D4 K_D4 K_E4 K_F4 K_E4 K_D4 K_C4, KID_TIME(2, 4), KID_PIC_ROCKET},
     {"AU CLAIR", K_C4 K_C4 K_C4 K_D4 K_E4 K_D4 K_C4 K_E4 K_D4 K_D4 K_C4 K_C4 K_C4 K_C4 K_D4 K_E4 K_D4 K_C4 K_E4
-                 K_D4 K_D4 K_C4, KID_PIC_OWL},
+                 K_D4 K_D4 K_C4, KID_TIME(2, 2), KID_PIC_OWL},
     {"FARMER IN DELL", K_G3 K_C4 K_C4 K_C4 K_C4 K_C4 K_D4 K_E4 K_E4 K_E4 K_E4 K_E4 K_G4 K_G4 K_A4 K_G4 K_E4 K_C4
-                       K_D4 K_E4 K_E4 K_D4 K_D4 K_C4, KID_PIC_SUNFLOWER},
+                       K_D4 K_E4 K_E4 K_D4 K_D4 K_C4, KID_TIME(6, 8), KID_PIC_SUNFLOWER},
     {"THE SAINTS", K_C4 K_E4 K_F4 K_G4 K_C4 K_E4 K_F4 K_G4 K_C4 K_E4 K_F4 K_G4 K_E4 K_C4 K_E4 K_D4 K_E4 K_E4 K_D4
-                   K_C4 K_C4 K_E4 K_G4 K_G4 K_G4 K_F4 K_E4 K_F4 K_G4 K_E4 K_C4 K_D4 K_C4, KID_PIC_SAX_CAT},
+                   K_C4 K_C4 K_E4 K_G4 K_G4 K_G4 K_F4 K_E4 K_F4 K_G4 K_E4 K_C4 K_D4 K_C4, KID_TIME(4, 4), KID_PIC_SAX_CAT},
     {"MICHAEL ROW", K_C4 K_E4 K_G4 K_E4 K_G4 K_A4 K_G4 K_E4 K_G4 K_A4 K_G4 K_E4 K_G4 K_G4 K_E4 K_F4 K_E4 K_D4 K_C4
-                    K_D4 K_E4 K_D4 K_C4, KID_PIC_WHALE},
+                    K_D4 K_E4 K_D4 K_C4, KID_TIME(4, 4), KID_PIC_WHALE},
     {"CLEMENTINE", K_C4 K_C4 K_C4 K_G3 K_E4 K_E4 K_E4 K_C4 K_C4 K_E4 K_G4 K_G4 K_F4 K_E4 K_D4 K_D4 K_E4 K_F4 K_F4
-                   K_E4 K_D4 K_E4 K_C4 K_C4 K_E4 K_D4 K_G3 K_B3 K_D4 K_C4, KID_PIC_DUCKY},
+                   K_E4 K_D4 K_E4 K_C4 K_C4 K_E4 K_D4 K_G3 K_B3 K_D4 K_C4, KID_TIME(3, 4), KID_PIC_DUCKY},
     {"LIGHTLY ROW", K_G4 K_E4 K_E4 K_F4 K_D4 K_D4 K_C4 K_D4 K_E4 K_F4 K_G4 K_G4 K_G4 K_G4 K_E4 K_E4 K_E4 K_F4 K_D4
                     K_D4 K_D4 K_C4 K_E4 K_G4 K_G4 K_E4 K_E4 K_E4 K_D4 K_D4 K_D4 K_D4 K_D4 K_E4 K_F4 K_E4 K_E4 K_E4
-                    K_E4 K_E4 K_F4 K_G4 K_G4 K_E4 K_E4 K_E4 K_F4 K_D4 K_D4 K_D4 K_C4 K_E4 K_G4 K_G4 K_C4, KID_PIC_SEAHORSE},
+                    K_E4 K_E4 K_F4 K_G4 K_G4 K_E4 K_E4 K_E4 K_F4 K_D4 K_D4 K_D4 K_C4 K_E4 K_G4 K_G4 K_C4, KID_TIME(4, 4), KID_PIC_SEAHORSE},
     {"BRAHMS LULLABY", K_E4 K_E4 K_G4 K_E4 K_E4 K_G4 K_E4 K_G4 K_C5 K_B4 K_A4 K_A4 K_G4 K_D4 K_E4 K_F4 K_D4 K_D4
                        K_E4 K_F4 K_D4 K_F4 K_B4 K_A4 K_G4 K_B4 K_C5 K_C4 K_C4 K_C5 K_A4 K_F4 K_G4 K_E4 K_C4 K_F4
-                       K_G4 K_A4 K_G4 K_C4 K_C4 K_C5 K_A4 K_F4 K_G4 K_E4 K_C4 K_F4 K_E4 K_D4 K_C4, KID_PIC_PANDA},
+                       K_G4 K_A4 K_G4 K_C4 K_C4 K_C5 K_A4 K_F4 K_G4 K_E4 K_C4 K_F4 K_E4 K_D4 K_C4, KID_TIME(3, 4), KID_PIC_PANDA},
     {"WE WISH YOU", K_G4 K_C5 K_C5 K_D5 K_C5 K_B4 K_A4 K_A4 K_A4 K_D5 K_D5 K_E5 K_D5 K_C5 K_B4 K_G4 K_G4 K_E5 K_E5
-                    K_F5 K_E5 K_D5 K_C5 K_A4 K_G4 K_G4 K_A4 K_D5 K_B4 K_C5, KID_PIC_PENGUIN},
+                    K_F5 K_E5 K_D5 K_C5 K_A4 K_G4 K_G4 K_A4 K_D5 K_B4 K_C5, KID_TIME(3, 4), KID_PIC_PENGUIN},
     /* ten more (2026-11): each read note for note from the score in its Wikipedia article (tools/wiki_song.py), the
      * melody only, and moved, where it says, to fit the keys with the fewest black keys */
     /* Pop Goes the Weasel (en.wikipedia.org) */
     {"POP WEASEL", K_C4 K_C4 K_D4 K_D4 K_E4 K_G4 K_E4 K_C4 K_C4 K_C4 K_D4 K_D4 K_E4 K_C4 K_C4 K_C4 K_D4 K_D4 K_E4
-                   K_G4 K_E4 K_C4 K_A4 K_D4 K_F4 K_E4 K_C4, KID_PIC_MONKEY},
+                   K_G4 K_E4 K_C4 K_A4 K_D4 K_F4 K_E4 K_C4, KID_TIME(6, 8), KID_PIC_MONKEY},
     /* Rock-a-bye Baby (de.wikipedia.org) */
     {"ROCK-A-BYE", K_E4 K_G4 K_E5 K_D5 K_C5 K_E4 K_G4 K_C5 K_B4 K_F4 K_G4 K_F5 K_E5 K_D5 K_D5 K_C5 K_A4 K_G4 K_E4
-                   K_G4 K_E5 K_D5 K_C5 K_E4 K_G4 K_C5 K_B4 K_G4 K_C5 K_F5 K_E5 K_C5 K_D5 K_A4 K_B4 K_C5, KID_PIC_BUNNY},
+                   K_G4 K_E5 K_D5 K_C5 K_E4 K_G4 K_C5 K_B4 K_G4 K_C5 K_F5 K_E5 K_C5 K_D5 K_A4 K_B4 K_C5, KID_TIME(6, 8), KID_PIC_BUNNY},
     /* Hickory Dickory Dock (en.wikipedia.org, moved -2) */
     {"HICKORY DOCK", K_E4 K_F4 K_G4 K_G4 K_A4 K_B4 K_C5 K_G4 K_E4 K_F4 K_G4 K_G4 K_A4 K_B4 K_C5 K_G4 K_C5 K_C5 K_B4
-                     K_B4 K_A4 K_A4 K_G4 K_G4 K_A4 K_G4 K_F4 K_E4 K_D4 K_C4, KID_PIC_KITTY},
+                     K_B4 K_A4 K_A4 K_G4 K_G4 K_A4 K_G4 K_F4 K_E4 K_D4 K_C4, KID_TIME(6, 8), KID_PIC_KITTY},
     /* If You're Happy and You Know It (en.wikipedia.org, moved -5) */
     {"IF YOURE HAPPY", K_G3 K_G3 K_C4 K_C4 K_C4 K_C4 K_C4 K_C4 K_B3 K_C4 K_D4 K_F4 K_F4 K_G3 K_G3 K_D4 K_D4 K_D4
                        K_D4 K_D4 K_D4 K_C4 K_D4 K_E4 K_F4 K_F4 K_E4 K_E4 K_F4 K_F4 K_F4 K_F4 K_A3 K_A3 K_F4 K_F4
                        K_E4 K_E4 K_E4 K_D4 K_C4 K_C4 K_E4 K_E4 K_D4 K_D4 K_D4 K_C4 K_B3 K_B3 K_A3 K_B3 K_C4 K_F4
-                       K_F4, KID_PIC_FROG},
+                       K_F4, KID_TIME(6, 8), KID_PIC_FROG},
     /* Humpty Dumpty (en.wikipedia.org, moved +2) */
     {"HUMPTY DUMPTY", K_E4 K_G4 K_F4 K_A4 K_G4 K_A4 K_B4 K_C5 K_E4 K_G4 K_F4 K_A4 K_G4 K_E4 K_C4 K_D4 K_E4 K_E4
-                      K_G4 K_F4 K_F4 K_A4 K_G4 K_A4 K_B4 K_C5 K_E5 K_E5 K_C5 K_F5 K_F5 K_E5 K_D5 K_C5 K_B4 K_C5, KID_PIC_KING_AXOLOTL},
+                      K_G4 K_F4 K_F4 K_A4 K_G4 K_A4 K_B4 K_C5 K_E5 K_E5 K_C5 K_F5 K_F5 K_E5 K_D5 K_C5 K_B4 K_C5, KID_TIME(6, 8), KID_PIC_KING_AXOLOTL},
     /* Lavender's Blue (en.wikipedia.org) */
     {"LAVENDER BLUE", K_G4 K_D5 K_D5 K_D5 K_C5 K_B4 K_A4 K_G4 K_G4 K_E5 K_E5 K_E5 K_G4 K_D5 K_D5 K_D5 K_C5 K_B4
-                      K_A4 K_G4 K_C5 K_B4 K_A4 K_G4, KID_PIC_MORNING_GLORY},
+                      K_A4 K_G4 K_C5 K_B4 K_A4 K_G4, KID_TIME(3, 8), KID_PIC_MORNING_GLORY},
     /* For He's a Jolly Good Fellow (en.wikipedia.org, moved +2) */
     {"JOLLY FELLOW", K_G4 K_B4 K_B4 K_B4 K_A4 K_B4 K_C5 K_B4 K_B4 K_A4 K_A4 K_A4 K_G4 K_A4 K_B4 K_G4 K_G4 K_B4 K_B4
-                     K_B4 K_A4 K_B4 K_C5 K_E5 K_E5 K_D5 K_D5 K_C5 K_A4 K_G4, KID_PIC_ICE_CREAM},
+                     K_B4 K_A4 K_B4 K_C5 K_E5 K_E5 K_D5 K_D5 K_C5 K_A4 K_G4, KID_TIME(6, 8), KID_PIC_ICE_CREAM},
     /* Here We Go Round the Mulberry Bush (en.wikipedia.org, moved -2) */
     {"MULBERRY BUSH", K_F4 K_F4 K_F4 K_F4 K_A4 K_C5 K_A4 K_F4 K_F4 K_G4 K_G4 K_G4 K_F4 K_E4 K_D4 K_C4 K_F4 K_F4
-                      K_F4 K_F4 K_A4 K_C5 K_A4 K_F4 K_F4 K_G4 K_G4 K_C4 K_C4 K_F4 K_F4, KID_PIC_BUTTERFLY},
+                      K_F4 K_F4 K_A4 K_C5 K_A4 K_F4 K_F4 K_G4 K_G4 K_C4 K_C4 K_F4 K_F4, KID_TIME(6, 8), KID_PIC_BUTTERFLY},
     /* Hey Diddle Diddle (en.wikipedia.org, moved -5) */
     {"HEY DIDDLE", K_E4 K_E4 K_E4 K_E4 K_F4 K_G4 K_D4 K_D4 K_D4 K_D4 K_C4 K_D4 K_E4 K_E4 K_E4 K_F4 K_G4 K_D4 K_E4
-                   K_F4 K_F4 K_F4 K_F4 K_G4 K_A4 K_G4 K_E4 K_C4 K_D4 K_E4 K_G3 K_G3 K_G3 K_A3 K_B3 K_C4, KID_PIC_COW},
+                   K_F4 K_F4 K_F4 K_F4 K_G4 K_A4 K_G4 K_E4 K_C4 K_D4 K_E4 K_G3 K_G3 K_G3 K_A3 K_B3 K_C4, KID_TIME(6, 8), KID_PIC_COW},
     /* My Bonnie Lies over the Ocean (en.wikipedia.org, moved -2) */
     {"MY BONNIE", K_C4 K_A4 K_G4 K_F4 K_G4 K_F4 K_D4 K_C4 K_A3 K_C4 K_A4 K_G4 K_F4 K_F4 K_E4 K_F4 K_G4 K_C4 K_A4
                   K_G4 K_F4 K_G4 K_F4 K_D4 K_C4 K_A3 K_C4 K_D4 K_G4 K_F4 K_E4 K_D4 K_E4 K_F4 K_C4 K_F4 K_D4 K_G4
                   K_E4 K_E4 K_E4 K_E4 K_D4 K_E4 K_F4 K_G4 K_A4 K_C4 K_F4 K_D4 K_G4 K_E4 K_E4 K_E4 K_E4 K_D4 K_E4
-                  K_F4, KID_PIC_OCTOPUS},
+                  K_F4, KID_TIME(3, 4), KID_PIC_OCTOPUS},
     /* then every other version's songs (u/comsK's and u/Competitive_Tank_150's idea), each tune once, with its flag:
      * tools/gen_kid_lang.py world makes them from the languages in tools/lang (a translated build: its own songs, then
      * the rest) */
@@ -2111,15 +2123,26 @@ static void kid_fav_toggle(uint32_t song)                        /* (all KID_FAV
     kid_fav_at((uint32_t)i)[1] = (uint8_t)(id >> 8);
     settings_save();
 }
-static uint32_t kid_song_next(uint32_t song, int all)           /* the next song: a hearted one, unless all or none */
+static uint32_t kid_song_step(uint32_t song, int back, int all)   /* the next song, or the one before: a hearted one,
+                                                                   * unless all or none */
 {
-    uint32_t n;
-    if (all || !kid_fav_any())
-        return (song + 1u) % KID_NSONGS;
-    for (n = 1; n <= KID_NSONGS; n++)
-        if (kid_faved((song + n) % KID_NSONGS))
-            return (song + n) % KID_NSONGS;
+    uint32_t n, step = back ? KID_NSONGS - 1u : 1u;
+    all = all || !kid_fav_any();
+    for (n = 0; n < KID_NSONGS; n++) {
+        song = (song + step) % KID_NSONGS;
+        if (all || kid_faved(song))
+            break;
+    }
     return song;
+}
+
+/* FOLLOW: a song from its start, its keys to light (the same one again too: SEQ and ARP) */
+static void kid_follow_song(uint32_t song)
+{
+    kid.f_song = (uint8_t)song;
+    kid.f_pos = 0;
+    kid.f_done_ms = 0;
+    kid.f_round = 0;
 }
 
 /* CHORDS (u/Yablan's idea): lessons of four chords, from first chords to lofi. A chord's keys light up and its name and
@@ -2234,7 +2257,7 @@ static void kid_cheer_tick(uint32_t now)
     }
 }
 
-/* a game won: the cheer, and a star (10 and 50 of them open a secret) */
+/* a game won: the cheer (big 2: none, unless a secret opens), and a star (10 and 50 of them open a secret) */
 static void kid_win(uint32_t big)
 {
     uint32_t n = kid_stars();
@@ -2261,6 +2284,8 @@ static void kid_win(uint32_t big)
     }
     if (n == KID_STAR_HAT || n == KID_STAR_SKY || n == KID_STAR_FRIEND)
         kid.party_ms = fm1_ms | 1u;
+    if (big == 2u && n != KID_STAR_HAT && n != KID_STAR_SKY && n != KID_STAR_FRIEND)
+        return;                                                   /* (2: FOLLOW's song, quiet: its last note rings) */
     kid_cheer(big || n == KID_STAR_HAT || n == KID_STAR_SKY || n == KID_STAR_FRIEND);
 }
 
@@ -2582,11 +2607,8 @@ static void kid_mode_set(uint32_t m)
     kid_hilo_stop();
     kid_cheer_stop();
     kid.mode = (uint8_t)(m % KM_COUNT);
-    if (kid.mode == KM_FOLLOW && kid_fav_any() && !kid_faved(kid.f_song)) {   /* (FOLLOW: on a hearted song) */
-        kid.f_song = (uint8_t)kid_song_next(kid.f_song, 0);
-        kid.f_pos = 0;
-        kid.f_done_ms = 0;
-    }
+    if (kid.mode == KM_FOLLOW && kid_fav_any() && !kid_faved(kid.f_song))     /* (FOLLOW: on a hearted song) */
+        kid.f_song = (uint8_t)kid_song_step(kid.f_song, 0, 0);
     kid.c_pos = kid.c_ok = 0;
     kid.c_held = fm1_in.notes;
     kid.c_yes_ms = 0;
@@ -2600,8 +2622,7 @@ static void kid_mode_set(uint32_t m)
     kid.g_state = KG_IDLE;
     kid.g_ms = fm1_ms + 900u;                                     /* (GUESS: the first note in a moment) */
     kid.g_level = kid.g_streak = kid.g_wrong = kid.g_again = 0;
-    kid.f_pos = 0;
-    kid.f_done_ms = 0;
+    kid_follow_song(kid.f_song);
     kid.m_len = kid.m_stars = kid.m_wrong = 0;                    /* (COPY ME: a new game, the first pattern in a moment) */
     kid.m_yes_ms = kid.m_try_ms = kid.m_done_ms = 0;
     kid_copy_again(fm1_ms, 900u);
@@ -2612,6 +2633,15 @@ static void kid_mode_set(uint32_t m)
     kid.h_yes_ms = kid.h_try_ms = 0;
     kid_hilo_again(fm1_ms, 900u, 1);
     kid_knobs();
+}
+
+/* FOLLOW: 3 s after a song's end, the song again from the start, with a little less help (f_round) */
+static void kid_follow_again(uint32_t now)
+{
+    if (kid.f_done_ms && (now | 1u) - kid.f_done_ms > 3000u) {
+        kid.f_done_ms = 0;
+        kid.f_pos = 0;
+    }
 }
 
 /* every frame: GUESS asks, listens and answers; FOLLOW moves on. lo: the lowest key pressed just now, -1 none */
@@ -2670,17 +2700,14 @@ static void kid_game(int32_t lo)
     } else if (kid.mode == KM_HILO) {
         kid_hilo(now);
     } else if (kid.mode == KM_FOLLOW) {
-        if (kid.f_done_ms && now - kid.f_done_ms > 3000u) {      /* the song again from the start */
-            kid.f_done_ms = 0;
-            kid.f_pos = 0;
-            kid.st_n = 0;
-        }
+        kid_follow_again(now);
         if (lo >= 0 && !kid.f_done_ms && (uint32_t)lo == kid_song_key(kid.f_song, kid.f_pos)) {
             kid.f_pos++;
-            if (kid_song_key(kid.f_song, kid.f_pos) == 99u) {     /* the whole song: a party */
+            if (kid_song_key(kid.f_song, kid.f_pos) == 99u) {     /* the whole song: a party, with no cheer to sing */
                 kid.f_done_ms = now | 1u;
+                kid.f_round += kid.f_round < 2u;
                 kid.party_ms = now | 1u;
-                kid_win(1);
+                kid_win(2);
             }
         }
     } else if (kid.mode == KM_CHORDS) {
@@ -2714,7 +2741,7 @@ static uint32_t kid_lit_mask(uint32_t now);
 
 static int32_t kid_lit_key(uint32_t now)                         /* the key to light (GUESS's hint, FOLLOW's next), -1 */
 {
-    if (kid.mode == KM_FOLLOW && !kid.f_done_ms)
+    if (kid.mode == KM_FOLLOW && !kid.f_done_ms && !kid.f_round)
         return (int32_t)kid_song_key(kid.f_song, kid.f_pos);
     if (kid.mode == KM_GUESS && kid.g_wrong >= 2u && (now / 250u) & 1u)
         return kid.g_target;
@@ -2828,6 +2855,11 @@ static void kid_input(void)
         case B_ARP:
             if (kw.on)
                 break;
+            if (kid.mode == KM_FOLLOW) {          /* FOLLOW: the song before (SEQ's, the other way) */
+                kid_follow_song(kid_song_step(kid.f_song, 1, kid.vol_open));
+                kid_hint(KH_SONG);
+                break;
+            }
             kid.arp = (uint8_t)(kid.mode == KM_ACCORD && !drum_track(&trk[0]) ? (kid.arp + 1u) % 3u : !kid.arp);   /* (ACCORDION:
                                                   * SPARKLE TUNE, SPARKLE ALL, off) */
             kid_knobs();
@@ -2844,10 +2876,7 @@ static void kid_input(void)
                 break;
             }
             if (kid.mode == KM_FOLLOW && !kw.on) {   /* FOLLOW: the next song (a hearted one; HOME held 1 s: any) */
-                kid.f_song = (uint8_t)kid_song_next(kid.f_song, kid.vol_open);
-                kid.f_pos = 0;
-                kid.f_done_ms = 0;
-                kid.st_n = 0;
+                kid_follow_song(kid_song_step(kid.f_song, 0, kid.vol_open));
                 kid_hint(KH_SONG);
                 break;
             }
@@ -2988,7 +3017,8 @@ static void kid_input(void)
 #if BOARD_SMK37
             kid_outer = -1;
 #endif
-            if (kid.mode != KM_STRUM && !drum_track(&trk[0]))   /* (STRUM, a drum friend: the keys are not notes) */
+            if (kid.mode != KM_STRUM && kid.mode != KM_FOLLOW && !drum_track(&trk[0]))   /* (STRUM, a drum friend: the
+                                                  * keys are not notes; FOLLOW: the staff is the song, kid_follow_staff) */
                 kid_staff_add(notes, fm1_ms);
         }
     } else if (!kw.on && kid.key >= 0 && ((fm1_in.notes >> kid.key) & 1u)) {
@@ -3139,9 +3169,10 @@ static void kid_leds(void)
     uint32_t k, c, lit;
     for (k = 0; k < KX_BTNS; k++)
         led_put(nl, panel.btn[KID_FX_BTN[k]], kid_fx_led(k));
-    led_put(nl, panel.btn[B_ARP], kid.arp && !kw.on);
+    led_put(nl, panel.btn[B_ARP], (kid.arp || kid.mode == KM_FOLLOW) && !kw.on);
     led_put(nl, panel.btn[B_SEQ], (kid.mode == KM_FOLLOW || kid.mode == KM_CHORDS) && !kw.on);   /* (SEQ picks the song or
-                                                  * the lesson there: lit, so it is easy to find; u/jrej) */
+                                                  * the lesson there, ARP the song before: lit, so they are easy
+                                                  * to find; u/jrej) */
     led_put(nl, panel.btn[B_SAVE], kw.on);        /* (WRITE: SAVE lit) */
     if (kid.mode == KM_HILO && !kw.on && kid.h_state == HS_WAIT && (fm1_ms / 300u) & 1u) {   /* HIGH OR LOW: the */
         led_put(nl, panel.btn[B_OCTDN], 1);                                                 /* answers, blinking */
@@ -3251,7 +3282,10 @@ static struct {
     int16_t rh_x[8];                    /* .. and its head's middle */
     uint8_t card_len[3];                /* .. and length */
     uint8_t st_ty[KID_ST_N];            /* .. each entry's note value (KT_*) */
+    int8_t st_done, st_next;            /* FOLLOW: the song's notes played on this page (a dot over each), the next
+                                         * one's slot (an arrow over it, blinking), -1 none */
     uint8_t st_bar[KID_ST_N];           /* .. a barline after it (its note ends a 4/4 measure, or crosses into the next) */
+    uint8_t ts_num, ts_den;             /* .. the time at its start (FOLLOW: the song's; else 4/4) */
     int8_t st_lo[KID_ST_N], st_hi[KID_ST_N];   /* .. its lowest and highest head (steps) */
     kid_txt_t stl;                      /* .. its octave mark (8VA ..), sc 0 = none */
 } kf;
@@ -3783,6 +3817,9 @@ static uint32_t kid_play_band(uint32_t now)
         pcs[2] = (uint8_t)((pc + 7u) % 12u);
         return kid_chord_band(pcs, 3);
     }
+    if (kid.mode == KM_FOLLOW && kid.f_done_ms && (!keyed || (now | 1u) - kid.f_done_ms > 900u))   /* the song's end (its
+                                                  * last key still held too) */
+        return kid_band_word("YAY!", 6, RGB(56, 170, 80), 0x704u);
     if (keyed && kid.chord_ms && now - kid.chord_ms < 900u) {     /* keys pressed together: their chord */
         uint32_t seen = 0;
         for (k = 0; k < 27u && n < 5u; k++)
@@ -3796,10 +3833,9 @@ static uint32_t kid_play_band(uint32_t now)
         if (n >= 2u)
             return kid_chord_band(pcs, n);
     }
-    if (kid.mode == KM_FOLLOW && !keyed) {                        /* the next note: its letter, waiting */
+    if (kid.mode == KM_FOLLOW && !keyed && (kid.f_round < 2u || !KID_STAFF)) {   /* the next note: its letter, waiting (the
+                                                  * third round: only the keys pressed, unless there's no staff to read) */
         uint32_t nk = kid_song_key(kid.f_song, kid.f_pos), pc;
-        if (kid.f_done_ms)
-            return kid_band_word("YAY!", 6, RGB(56, 170, 80), 0x704u);
         pc = (53u + nk) % 12u;
         kid_band_word(kid_note_name(pc), 7, kid_mix(KID_NOTE_COL[pc], KID_WHITE, 170u), 0);
         kf.ink = KID_NOTE_COL[pc];
@@ -3924,12 +3960,16 @@ static uint32_t kid_band_setup(uint32_t now)
             sig ^= (KID_KEY + 1u) << 20;                  /* (another key: drawn again) */
     } else {
         kf.band = KB_NAME;
-        kf.txt = kid_name(kid_art(kid.fr));
-        kf.bt.sc = str_len(kf.txt) * (4u * KID_ADV) - 4u <= 228u ? 4 : 3;
+        kf.txt = kid.mode == KM_FOLLOW && !kw.on ? KID_SONGS[kid.f_song % KID_NSONGS].name : kid_name(kid_art(kid.fr));
+                                                  /* (FOLLOW's third round: the song's name, by its picture, as big as
+                                                   * when SEQ picks it) */
+        kf.bt.sc = str_len(kf.txt) * (4u * KID_ADV) - 4u <= (kid.mode == KM_FOLLOW ? 178u : 228u) ? 4 : 3;
         kf.ink = KID_WHITE;
         kf.bg = kid.night >= 5u ? RGB(40, 110, 70) : RGB(96, 200, 90);
         kf.bg2 = kid.night >= 5u ? RGB(24, 80, 50) : RGB(56, 156, 66);
         sig = 0x300u | (uint32_t)kid.fr << 4 | (kid.night >= 5u) << 12;
+        if (kid.mode == KM_FOLLOW)
+            sig += (kid.f_song + 1u) * 0x01000193u;       /* (another song: drawn again) */
     }
     kf.bt2.sc = 0;
     len = str_len(kf.txt);
@@ -4178,6 +4218,7 @@ static uint16_t kid_flag_px(uint32_t f, int32_t x, int32_t y)    /* (x, y) insid
         return (x >= 4 && x <= 7) || (y >= 3 && y <= 6) ? white : red;
     case KID_FLAG_JP: return dx * dx + dy * dy <= 40 ? red : white;
     case KID_FLAG_RU: return y < 3 ? white : y < 7 ? blue : red;
+    case KID_FLAG_PL: return y < 5 ? white : red;
     default: return white;
     }
 }
@@ -4911,6 +4952,41 @@ static uint16_t kid_pic_px(int32_t x, int32_t y)
 }
 
 /* the staff: whether it shows, and a signature of what it shows (a change repaints its panel) */
+/* FOLLOW: the staff is the song, KID_ST_N notes of it, all shown from the start: a window that slides a note at each
+ * right key, with the next note third (two played before it, so the eye reads ahead and no page turns as a note is
+ * due); it stands still at the song's start and end, and shows its last notes for a moment (f_done_ms). The song's time
+ * signature beside the clef; quarter notes, no barlines: the songs keep their notes, not their rhythm. Returns the notes
+ * played on the staff; *next: the next one's slot, -1 none */
+static uint32_t kid_follow_staff(int32_t *next)
+{
+    uint32_t len = 0, base, i, done = kid.f_done_ms != 0, t = KID_SONGS[kid.f_song % KID_NSONGS].time;
+    kf.ts_num = (uint8_t)(t >> 4);                              /* (0: not known yet, none shown) */
+    kf.ts_den = (uint8_t)(t & 15u);
+    while (kid_song_key(kid.f_song, len) != 99u)
+        len++;
+    base = done ? len : kid.f_pos;
+    base = base > 2u ? base - 2u : 0u;
+    if (base + KID_ST_N > len)
+        base = len > KID_ST_N ? len - KID_ST_N : 0u;
+    kid.st_n = 0;
+    kid.st_pos0 = 0;
+    for (i = 0; i < KID_ST_N && base + i < len; i++) {
+        kid_st_t *e = &kid.st[kid.st_n++];
+        uint32_t key = kid_song_key(kid.f_song, base + i), n = 53u + key;
+        uint8_t pc = (uint8_t)(n % 12u), let;
+        int32_t a, st;
+        e->keys = 1u << key;
+        e->ms = (uint16_t)kid_beat_ms();                          /* (a quarter note) */
+        e->n = 0;
+        e->sharp = e->flat = 0;
+        kid_st_spell(&pc, 1, &let);
+        st = kid_st_step(n, let, &a);
+        kid_st_head(e, st, a);
+    }
+    *next = done ? -1 : (int32_t)(kid.f_pos - base);
+    return done ? kid.st_n : kid.f_pos - base;
+}
+
 static uint32_t kid_staff_setup(uint32_t now)
 {
     static const char *const MARK[5] = {"15MB", "8VB", 0, "8VA", "15MA"};
@@ -4968,12 +5044,25 @@ static uint32_t kid_staff_setup(uint32_t now)
         kf.stl.sc = 0;
         return 0xEC000000u + sig * 16u + kid.e_rhythm;
     }
-    kf.staff = KID_STAFF && kid.st_n && now - kid.st_ms < KID_ST_MS;   /* (the grown-ups' STAFF off: none) */
-    if (!kf.staff) {
-        kid.st_n = 0;
-        return 0;
+    kf.st_done = 0;
+    kf.st_next = -1;
+    kf.ts_num = kf.ts_den = 4;                          /* (the child's own notes: 4/4) */
+    if (kid.mode == KM_FOLLOW && !kw.on) {              /* FOLLOW: the song, there all the time */
+        int32_t nx;
+        kf.st_done = (int8_t)kid_follow_staff(&nx);
+        kf.st_next = (int8_t)((now / 300u) & 1u ? -1 : nx);     /* (the arrow blinks) */
+        kf.staff = KID_STAFF && kid.st_n;
+        if (!kf.staff)
+            return 0;
+        sig = sig * 31u + (uint32_t)kf.st_done * 7u + (uint32_t)(kf.st_next + 1) * 263u + kf.ts_num * 4099u + kf.ts_den;
+    } else {
+        kf.staff = KID_STAFF && kid.st_n && now - kid.st_ms < KID_ST_MS;   /* (the grown-ups' STAFF off: none) */
+        if (!kf.staff) {
+            kid.st_n = 0;
+            return 0;
+        }
     }
-    {                                                   /* the newest note grows while its keys are held */
+    if (kid.mode != KM_FOLLOW || kw.on) {               /* the newest note grows while its keys are held */
         kid_st_t *e = &kid.st[kid.st_n - 1u];
         if (fm1_in.notes & e->keys)
             e->ms = (uint16_t)(now - kid.st_t0 > 60000u ? 60000u : now - kid.st_t0);
@@ -4982,8 +5071,9 @@ static uint32_t kid_staff_setup(uint32_t now)
         const kid_st_t *e = &kid.st[i];
         int32_t lo = 99, hi = -99;
         kf.st_ty[i] = (uint8_t)kid_st_type(e->ms);
-        kf.st_bar[i] = (uint8_t)((pos + (1u << kf.st_ty[i])) / 16u != pos / 16u);   /* (a note that crosses the bar: the
-                                                  * line after it; a toy's staff writes no ties) */
+        kf.st_bar[i] = (uint8_t)((pos + (1u << kf.st_ty[i])) / 16u != pos / 16u && (kid.mode != KM_FOLLOW || kw.on));   /* (a
+                                                  * note that crosses the bar: the line after it; a toy's staff writes no
+                                                  * ties. FOLLOW: none) */
         pos += 1u << kf.st_ty[i];
         sig = sig * 3u + kf.st_bar[i];
         for (j = 0; j < e->n; j++) {
@@ -5052,6 +5142,31 @@ static int32_t kid_rhythm_px(int32_t x, int32_t y)
     return -1;
 }
 
+/* the time's number v (1 .. 99), as print sets it: bold digits as tall as half the staff (top: their first row), beside
+ * the clef */
+static int kid_time_ink(uint32_t v, int32_t top, int32_t x, int32_t y)
+{
+    static const uint8_t DIG[10][12] = {
+        {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
+        {0x18, 0x38, 0x78, 0x18, 0x18, 0x18, 0x18, 0x18, 0x18, 0x18, 0x18, 0x7E},
+        {0x3C, 0x66, 0xC3, 0x03, 0x06, 0x0C, 0x18, 0x30, 0x60, 0xC0, 0xC0, 0xFF},
+        {0x7C, 0xC6, 0x03, 0x03, 0x06, 0x3C, 0x06, 0x03, 0x03, 0x03, 0xC6, 0x7C},
+        {0x06, 0x0E, 0x1E, 0x36, 0x66, 0xC6, 0xFF, 0xFF, 0x06, 0x06, 0x06, 0x0F},
+        {0xFF, 0xC0, 0xC0, 0xFC, 0x06, 0x03, 0x03, 0x03, 0x03, 0xC3, 0x66, 0x3C},
+        {0x3C, 0x66, 0xC0, 0xC0, 0xDC, 0xE6, 0xC3, 0xC3, 0xC3, 0xC3, 0x66, 0x3C},
+        {0xFF, 0x03, 0x06, 0x06, 0x0C, 0x0C, 0x18, 0x18, 0x30, 0x30, 0x30, 0x30},
+        {0x3C, 0x66, 0xC3, 0xC3, 0x66, 0x3C, 0x66, 0xC3, 0xC3, 0xC3, 0x66, 0x3C},
+        {0x3C, 0x66, 0xC3, 0xC3, 0xC3, 0xC3, 0x67, 0x3B, 0x03, 0x03, 0x66, 0x3C}};
+    int32_t n = v >= 10u ? 2 : 1, x0 = 38 - (n * 9 - 1) / 2, k, d;
+    if (!v || y < top || y >= top + 12 || x < x0 || (x - x0) % 9 == 8)
+        return 0;
+    k = (x - x0) / 9;
+    if (k >= n)
+        return 0;
+    d = (int32_t)(n == 2 && k == 0 ? v / 10u : v % 10u);
+    return (DIG[d][y - top] >> (7 - (x - x0) % 9)) & 1;
+}
+
 /* a pixel of the panel: the picture through a pale glass, the clef, five lines, the notes in their colours */
 static uint16_t kid_staff_px(int32_t x, int32_t y)
 {
@@ -5098,7 +5213,7 @@ static uint16_t kid_staff_px(int32_t x, int32_t y)
             if (((e->flat >> h) & 1u) && kid_char_ink('b', cx - 11, KID_ST_Y(s) - 5, 1, x, y))   /* (its bowl beside the head) */
                 return KID_INK;
         }
-        if (ty != KT_WHOLE) {                                         /* the stem, up on the right below the middle */
+        if (ty != KT_WHOLE) {                                 /* the stem, up on the right below the middle */
             int up = lo + hi < 12, sx = up ? cx + 4 : cx - 4;          /* line, down on the left from it; 3.5 spaces */
             int32_t y0 = up ? KID_ST_Y(hi) - 20 : KID_ST_Y(hi), y1 = up ? KID_ST_Y(lo) : KID_ST_Y(lo) + 20, f;
             if (x == sx && y >= y0 && y <= y1)
@@ -5107,6 +5222,17 @@ static uint16_t kid_staff_px(int32_t x, int32_t y)
                 int32_t fx = x - sx - 1, fy = up ? y - y0 - 5 * f : y1 - 5 * f - y;
                 if (fx >= 0 && fx <= 3 && fy >= 2 * fx && fy <= 2 * fx + 2)
                     return KID_INK;
+            }
+        }
+        if (kid.mode == KM_FOLLOW && y >= 6 && y <= 13) {          /* FOLLOW: played (a dot), the next (an arrow) */
+            int32_t ax = dx < 0 ? -dx : dx;
+            if (i < kf.st_done && dx * dx + (y - 9) * (y - 9) <= 5)
+                return KID_INK;
+            if (i == kf.st_next && e->n && y >= 7 && ax <= 5 && ax <= 13 - y) {   /* (pointing down at it, outlined) */
+                int32_t s0 = e->step[0];
+                if (y == 7 || ax > 12 - y - (y < 12))
+                    return KID_INK;
+                return KID_NOTE_COL[(SPC[((s0 % 7) + 7) % 7] + 12 + (int32_t)(e->sharp & 1u) - (int32_t)(e->flat & 1u)) % 12];
             }
         }
         ls = (54 - y) % 3 == 0 ? (54 - y) / 3 : 1;                   /* a ledger line: on an even step off the staff */
@@ -5118,7 +5244,7 @@ static uint16_t kid_staff_px(int32_t x, int32_t y)
         return KID_INK;
     if (x >= 12 && x < 228 && y >= 24 && y <= 48 && (y - 24) % 6 == 0)
         return KID_INK;
-    if (kid_char_ink('4', 35, 27, 1, x, y) || kid_char_ink('4', 35, 39, 1, x, y))   /* the time: 4/4 */
+    if (kid_time_ink(kf.ts_num, 24, x, y) || kid_time_ink(kf.ts_den, 37, x, y))   /* the time: a number in each half */
         return KID_INK;
     if (kf.stl.sc && kid_ink_at(&kf.stl, x, y))
         return KID_INK;

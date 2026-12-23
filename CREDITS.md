@@ -27,7 +27,7 @@ Thank you to the people who suggested these on r/MVaveFM1:
 | u/veecheech | Omnichord strumming with chords (as dxsloop's arp mode does it) | **STRUM** (ALGORITHM): black keys pick a chord, white keys strum it |
 | u/nutty_cartoon | Show chords, not only the last key | Keys held together show their letters and the chord's name |
 | u/nutty_cartoon | An ear game: a note plays, find the key | **GUESS** (ALGORITHM), gentle: TRY AGAIN with no sound of its own |
-| u/nutty_cartoon | Simple songs to learn by following lit keys | **FOLLOW** (ALGORITHM): old songs to learn (34 in English, 105 with the other languages'), the next key lit |
+| u/nutty_cartoon | Simple songs to learn by following lit keys | **FOLLOW** (ALGORITHM): old songs to learn (34 in English, 111 with the other languages'), the next key lit |
 | u/theskyisfalling1 | Show the note value on the staff by how long a key is held, so kids learn rhythm too | The staff writes sixteenths, eighths, quarters, halves and wholes, and a held note grows while the key is down |
 | u/Yablan | Learning really basic lofi chords | **CHORDS** (ALGORITHM): lessons from first chords to lofi, the chord's keys lit and named, and a slow, swung LOFI beat to practice over |
 | u/litomanu | 303-style acid sounds | **SCIENTIST**, **FLYTRAP** and **SUNFLOWER** on ANALOG's ACID (the Scientist set like a TD-3), and the **ACID** beat with a 303-style line |
@@ -82,6 +82,12 @@ Its Cyrillic letters are 5 x 7 capitals drawn for this project (`CYR` in `tools/
 The German, French, Spanish, Italian, Dutch, Swedish, Norwegian and Danish versions' FOLLOW songs are read note for note from
 the scores in Wikipedia's articles on them (named in each `tools/lang/LL.py`). The tunes are traditional or long out of
 copyright: the newest are Carl Nielsen's (died 1931) and Ole Jacobsen's (died 1921) Danish ones.
+
+The four Polish songs at the end of every version's list are from Polish Wikipedia's articles the same way (`tools/lang/pl.py`):
+[Wlazł kotek na płotek](https://pl.wikipedia.org/wiki/Wlazł_kotek_na_płotek),
+[Lulajże, Jezuniu](https://pl.wikipedia.org/wiki/Lulajże,_Jezuniu),
+[Przybieżeli do Betlejem](https://pl.wikipedia.org/wiki/Przybieżeli_do_Betlejem) and
+[Dzisiaj w Betlejem](https://pl.wikipedia.org/wiki/Dzisiaj_w_Betlejem). All are traditional.
 
 ## Robot's voice
 

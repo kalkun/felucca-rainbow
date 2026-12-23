@@ -417,8 +417,8 @@ Each language is its own firmware file, so nothing has to be cut to fit: each pa
   too long for where the screen shows it.
   Only words on the screen are swapped, never the names kid.c looks presets or kit lanes up by.
 - `tools/gen_kid_art.py` reads `KID_LANG` and writes the translated names under the pictures.
-- The band's font has the accented capitals these languages need (Á À Â Ã Ç É Ê Í Ó Ô Õ Ú È Ë Î Ï Ì Ñ Ò Ù Û Ü Ä Ö Å Æ Ø),
-  as bytes 0x80 to 0x9A. A longer hello (HALLO!, SALUT!) draws a little smaller, and so do band words like STAR! when the
+- The band's font has the accented capitals these languages need (Á À Â Ã Ç É Ê Í Ó Ô Õ Ú È Ë Î Ï Ì Ñ Ò Ù Û Ü Ä Ö Å Æ Ø), and Ł Ż
+  for the Polish songs, as bytes 0x80 to 0x9C. A longer hello (HALLO!, SALUT!) draws a little smaller, and so do band words like STAR! when the
   translation is longer.
 - Japanese (`SCRIPT = "kana"`) is written as a children's picture book writes it: hiragana, katakana for loanwords, no
   kanji, spaces between words. Its letters are 7 px kana on an 8 px step (`KID_ADV 8`; 6 for the others), drawn from Num
@@ -439,6 +439,8 @@ Each language is its own firmware file, so nothing has to be cut to fit: each pa
   with `tools/wiki_song.py LL "Article" [block] [NAME]` (it renders the article's LilyPond to MIDI and reads the tune back;
   needs lilypond and mido, and only for adding songs). Then a few known everywhere, as in the English list. German and French
   Wikipedia have many children's songs with scores. The other languages' have few, so their lists are shorter for now.
+- `tools/lang/pl.py` has only songs, four Polish ones that end every version's list. There's no Polish version yet, so it isn't
+  in `LANGS`.
 
 A new language is a new `tools/lang/LL.py` and its code in `LANGS`. The site puts each language's installer and browser
 version under `/LL/`, next to its page: `landing/pt/` for Portuguese, made by `web/make_lang_page.py` for the rest. The

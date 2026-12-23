@@ -19,7 +19,7 @@ def main(code, out):
     style = re.search(r"<style>.*?</style>", pt, re.S).group(0)
     icon = re.search(r'<link rel="icon"[^>]*>', pt).group(0)
     e = html.escape
-    songs = [n for n, *_ in L.SOLFA_SONGS] + [n for n, _ in L.SONGS]
+    songs = [n for n, *_ in L.SOLFA_SONGS] + [n for n, *_ in L.SONGS]
     facts = "\n".join(f"    <li>{e(f)}</li>" for f in P["facts"])
     page = f"""<!doctype html>
 <!-- SPDX-License-Identifier: GPL-3.0-only

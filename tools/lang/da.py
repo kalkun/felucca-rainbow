@@ -109,6 +109,8 @@ SONG_PICS = {
     'LILLE OLE': 'RAINBOW',
     'LÆRKEREDE': 'FLUTE BIRD',
     'SOLEN ER RØD': 'SUNFLOWER',
+    'BUSSEN': 'SCHOOL BUS',
+    'SANKTA LUCIA': 'FIREFLY',
     'BLINK STJERNE': 'STAR',
     'ODE TIL GLÆDEN': 'PIANO PAL',
     'BJÆLDEKLANG': 'SNOWMAN',
@@ -119,18 +121,24 @@ SONG_PICS = {
 SOLFA_SONGS = []
 SONGS = [
     # Frère Jacques (Mester Jakob) (fr.wikipedia.org, its score)
-    ("MESTER JAKOB", "G4 A4 B4 G4 G4 A4 B4 G4 B4 C5 D5 B4 C5 D5 D5 E5 D5 C5 B4 G4 D5 E5 D5 C5 B4 G4 G4 D4 G4 G4 D4 G4"),
+    ("MESTER JAKOB", "G4 A4 B4 G4 G4 A4 B4 G4 B4 C5 D5 B4 C5 D5 D5 E5 D5 C5 B4 G4 D5 E5 D5 C5 B4 G4 G4 D4 G4 G4 D4 G4", "4/4"),
     # Den lille Ole med paraplyen (Ole Jacobsen) (da.wikipedia.org, its score, moved -5)
-    ("LILLE OLE", "G3 C4 E4 A4 G4 C4 B3 C4 E4 D4 A3 D4 F4 B4 A4 D4 CS4 D4 DS4 E4 G4 A4 B4 D5 C5 E4 F4 G4 A4 A4 B4 A4 A4 G4 G3 A3 B3 C4"),
+    ("LILLE OLE", "G3 C4 E4 A4 G4 C4 B3 C4 E4 D4 A3 D4 F4 B4 A4 D4 CS4 D4 DS4 E4 G4 A4 B4 D5 C5 E4 F4 G4 A4 A4 B4 A4 A4 G4 G3 A3 B3 C4", "3/4"),
     # Jeg ved en lærkerede (Carl Nielsen) (da.wikipedia.org, its score)
-    ("LÆRKEREDE", "G4 B4 G4 C5 A4 D5 B4 E5 C5 C5 B4 B4 A4 D5 B4 B4 A4 A4 G4 E4 C5 B4 B4 A4 A4 G4"),
+    ("LÆRKEREDE", "G4 B4 G4 C5 A4 D5 B4 E5 C5 C5 B4 B4 A4 D5 B4 B4 A4 A4 G4 E4 C5 B4 B4 A4 A4 G4", "2/4"),
     # Solen er så rød, mor (Carl Nielsen) (other.wikipedia.org, its score, moved -5)
-    ("SOLEN ER RØD", "E4 E4 E4 D4 C4 C4 D4 E4 D4 E4 F4 G4 C4 A4 A4 A4 G4 E4 D4 E4 C4 B3 A3 C4 B3 D4 D4 D4 E4 F4 E4 D4 E4 F4 E4 F4 G4 A4 A4 F4 E4 D4 C4 B3 C4 D4 G3 C4 A3 D4 B3 C4"),
-    ("BLINK STJERNE", "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4"),   # known everywhere (as kid.c's English list)
-    ("ODE TIL GLÆDEN", "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4"),   # known everywhere (as kid.c's English list)
-    ("BJÆLDEKLANG", "E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 E4 G4 G4 F4 D4 C4"),   # known everywhere (as kid.c's English list)
+    ("SOLEN ER RØD", "E4 E4 E4 D4 C4 C4 D4 E4 D4 E4 F4 G4 C4 A4 A4 A4 G4 E4 D4 E4 C4 B3 A3 C4 B3 D4 D4 D4 E4 F4 E4 D4 E4 F4 E4 F4 G4 A4 A4 F4 E4 D4 C4 B3 C4 D4 G3 C4 A3 D4 B3 C4", "6/8"),
+    ("BLINK STJERNE", "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4", "4/4"),   # known everywhere (as kid.c's English list)
+    ("ODE TIL GLÆDEN", "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4", "4/4"),   # known everywhere (as kid.c's English list)
+    ("BJÆLDEKLANG", "E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 E4 G4 G4 F4 D4 C4", "4/4"),   # known everywhere (as kid.c's English list)
+    # The Wheels on the Bus (Hjulene på bussen), as kids sing it now: the Mulberry Bush tune ("Nancy Dawson", London,
+    # mid-1700s), with "round and round" as G E C, C A F (en.wikipedia.org; words by Verna Hills, 1937, not used)
+    ("BUSSEN", "C4 F4 F4 F4 F4 A4 C5 A4 F4 G4 E4 C4 C5 A4 F4 C4 F4 F4 F4 F4 A4 C5 A4 F4 G4 C4 C4 F4", "4/4"),
+    # Santa Lucia (it.wikipedia.org, Santa Lucia (brano musicale), its score, moved +2: the verse, the refrain and its last
+    # ending, once; published by Teodoro Cottrau in Naples, 1849)
+    ("SANKTA LUCIA", "G4 G4 C5 C5 B4 B4 F4 F4 A4 A4 G4 G4 E4 A4 G4 G4 FS4 F4 F4 E4 D4 A4 G4 E5 D5 C5 B4 A4 D5 D5 C5 A4 FS4 G4 C5 E5 C5 C5 G4 G4 E4 F4 D5 D5 D5 E5 D5 D5 C5", "3/4"),
     # O Tannenbaum (de.wikipedia.org, its score, moved -7)
-    ("O JULETRÆ", "G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4 G4 G4 E4 A4 G4 G4 F4 F4 F4 F4 D4 G4 F4 F4 E4 E4 G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4"),
+    ("O JULETRÆ", "G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4 G4 G4 E4 A4 G4 G4 F4 F4 F4 F4 D4 G4 F4 F4 E4 E4 G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4", "3/4"),
     # Stille Nacht, heilige Nacht (de.wikipedia.org, its score, moved -2)
-    ("GLADE JUL", "G4 A4 G4 E4 G4 A4 G4 E4 D5 CS5 D5 B4 C5 B4 C5 G4 A4 A4 C5 B4 A4 G4 A4 G4 E4 A4 A4 C5 B4 A4 G4 A4 G4 E4 B4 B4 B4 D5 C5 B4 C5 E5 C5 G4 E4 G4 F4 D4 C4"),
+    ("GLADE JUL", "G4 A4 G4 E4 G4 A4 G4 E4 D5 CS5 D5 B4 C5 B4 C5 G4 A4 A4 C5 B4 A4 G4 A4 G4 E4 A4 A4 C5 B4 A4 G4 A4 G4 E4 B4 B4 B4 D5 C5 B4 C5 E5 C5 G4 E4 G4 F4 D4 C4", "6/8"),
 ]

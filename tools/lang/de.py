@@ -133,46 +133,46 @@ SONG_PICS = {
 SOLFA_SONGS = []
 SONGS = [
     # Alle meine Entchen (de.wikipedia.org, its score)
-    ("ALLE ENTCHEN", "C4 D4 E4 F4 G4 G4 A4 A4 A4 A4 G4 A4 A4 A4 A4 G4 F4 F4 F4 F4 E4 E4 D4 D4 D4 D4 C4"),
+    ("ALLE ENTCHEN", "C4 D4 E4 F4 G4 G4 A4 A4 A4 A4 G4 A4 A4 A4 A4 G4 F4 F4 F4 F4 E4 E4 D4 D4 D4 D4 C4", "4/4"),
     # Hänschen klein (de.wikipedia.org, its score, moved +2)
-    ("HÄNSCHEN KLEIN", "D5 B4 B4 C5 A4 A4 G4 A4 B4 C5 D5 D5 D5 D5 B4 B4 C5 A4 A4 G4 B4 D5 D5 G4 A4 A4 A4 A4 A4 B4 C5 B4 B4 B4 B4 B4 C5 D5 D5 B4 B4 C5 A4 A4 G4 B4 D5 D5 G4"),
+    ("HÄNSCHEN KLEIN", "D5 B4 B4 C5 A4 A4 G4 A4 B4 C5 D5 D5 D5 D5 B4 B4 C5 A4 A4 G4 B4 D5 D5 G4 A4 A4 A4 A4 A4 B4 C5 B4 B4 B4 B4 B4 C5 D5 D5 B4 B4 C5 A4 A4 G4 B4 D5 D5 G4", "2/4"),
     # Alle Vögel sind schon da (de.wikipedia.org, its score, moved -2)
-    ("ALLE VÖGEL", "C4 E4 G4 C5 A4 C5 A4 G4 F4 G4 E4 C4 D4 C4 G4 G4 F4 F4 E4 G4 E4 D4 G4 G4 F4 F4 E4 G4 E4 D4 C4 E4 G4 C5 A4 C5 A4 G4 F4 G4 E4 C4 D4 C4"),
+    ("ALLE VÖGEL", "C4 E4 G4 C5 A4 C5 A4 G4 F4 G4 E4 C4 D4 C4 G4 G4 F4 F4 E4 G4 E4 D4 G4 G4 F4 F4 E4 G4 E4 D4 C4 E4 G4 C5 A4 C5 A4 G4 F4 G4 E4 C4 D4 C4", "4/4"),
     # Kuckuck, Kuckuck, ruft's aus dem Wald (de.wikipedia.org, its score)
-    ("KUCKUCK", "D5 B4 D5 B4 A4 G4 A4 G4 A4 A4 B4 C5 A4 B4 B4 C5 D5 B4 D5 B4 D5 B4 C5 B4 A4 G4"),
+    ("KUCKUCK", "D5 B4 D5 B4 A4 G4 A4 G4 A4 A4 B4 C5 A4 B4 B4 C5 D5 B4 D5 B4 D5 B4 C5 B4 A4 G4", "3/4"),
     # Summ, summ, summ (de.wikipedia.org, its score)
-    ("SUMM SUMM SUMM", "D5 C5 B4 A4 B4 C5 A4 G4 B4 C5 D5 B4 A4 B4 C5 A4 B4 C5 D5 B4 A4 B4 C5 A4 D5 C5 B4 A4 B4 C5 A4 G4"),
+    ("SUMM SUMM SUMM", "D5 C5 B4 A4 B4 C5 A4 G4 B4 C5 D5 B4 A4 B4 C5 A4 B4 C5 D5 B4 A4 B4 C5 A4 D5 C5 B4 A4 B4 C5 A4 G4", "2/4"),
     # Fuchs, du hast die Gans gestohlen (de2.wikipedia.org, its score, moved -2)
-    ("FUCHS", "C4 D4 E4 F4 G4 G4 G4 G4 A4 F4 C5 A4 G4 A4 F4 C5 A4 G4 G4 F4 F4 F4 F4 E4 E4 E4 E4 D4 E4 D4 C4 E4 G4 G4 F4 F4 F4 F4 E4 E4 E4 E4 D4 E4 D4 C4"),
+    ("FUCHS", "C4 D4 E4 F4 G4 G4 G4 G4 A4 F4 C5 A4 G4 A4 F4 C5 A4 G4 G4 F4 F4 F4 F4 E4 E4 E4 E4 D4 E4 D4 C4 E4 G4 G4 F4 F4 F4 F4 E4 E4 E4 E4 D4 E4 D4 C4", "4/4"),
     # Häschen in der Grube (de.wikipedia.org, its score, moved -2)
-    ("HÄSCHEN", "C4 D4 E4 F4 G4 G4 A4 F4 C5 A4 G4 A4 F4 C5 A4 G4 G4 F4 F4 F4 F4 E4 E4 E4 D4 E4 D4 C4 E4 G4 G4 G4 C5 G4 G4 C5 G4 G4 C4"),
+    ("HÄSCHEN", "C4 D4 E4 F4 G4 G4 A4 F4 C5 A4 G4 A4 F4 C5 A4 G4 G4 F4 F4 F4 F4 E4 E4 E4 D4 E4 D4 C4 E4 G4 G4 G4 C5 G4 G4 C5 G4 G4 C4", "2/4"),
     # Die Vogelhochzeit (de.wikipedia.org, its score, moved +5)
-    ("VOGELHOCHZEIT", "E5 G5 E5 G5 E5 F5 D5 F5 D5 E5 C5 G5 E5 D5 G5 G5 G5 E5 C5 C5 C5 G5 E5 D5 D5 D5 G5 F5 E5 C5 D5 B4 C5"),
+    ("VOGELHOCHZEIT", "E5 G5 E5 G5 E5 F5 D5 F5 D5 E5 C5 G5 E5 D5 G5 G5 G5 E5 C5 C5 C5 G5 E5 D5 D5 D5 G5 F5 E5 C5 D5 B4 C5", "2/4"),
     # Backe, backe Kuchen (de.wikipedia.org, its score, moved -2)
-    ("BACKE BACKE", "G4 G4 A4 A4 G4 E4 C4 G4 G4 A4 A4 G4 E4 G4 G4 A4 A4 G4 G4 E4 C4 G4 G4 A4 A4 G4 G4 E4 E4 G4 G4 G4 E4 G4 G4 G4 E4 G4 G4 E4 G4 G4 A4 A4 G4 G4 E4 C5 G4 F4 E4 D4 C4"),
+    ("BACKE BACKE", "G4 G4 A4 A4 G4 E4 C4 G4 G4 A4 A4 G4 E4 G4 G4 A4 A4 G4 G4 E4 C4 G4 G4 A4 A4 G4 G4 E4 E4 G4 G4 G4 E4 G4 G4 G4 E4 G4 G4 E4 G4 G4 A4 A4 G4 G4 E4 C5 G4 F4 E4 D4 C4", "2/2"),
     # Brüderchen, komm tanz mit mir (de.wikipedia.org, its score, moved +5)
-    ("BRÜDERCHEN", "G4 C5 C5 C5 B4 D5 G4 G4 B4 D5 F5 E5 G5 C5 E5 E5 F5 D5 D5 E5 C5 C5 D5 D5 B4 B4 C5"),
+    ("BRÜDERCHEN", "G4 C5 C5 C5 B4 D5 G4 G4 B4 D5 F5 E5 G5 C5 E5 E5 F5 D5 D5 E5 C5 C5 D5 D5 B4 B4 C5", "2/4"),
     # Hänsel und Gretel verliefen sich im Wald (de.wikipedia.org, its score, moved -2)
-    ("HÄNSEL GRETEL", "G4 E4 F4 G4 E4 C4 D4 D4 D4 E4 C4 G4 E4 F4 G4 E4 C4 D4 D4 D4 E4 C4 C4 D4 D4 D4 E4 F4 D4 D4 E4 E4 E4 F4 G4 G4 E4 F4 G4 E4 C4 D4 D4 D4 E4 C4"),
+    ("HÄNSEL GRETEL", "G4 E4 F4 G4 E4 C4 D4 D4 D4 E4 C4 G4 E4 F4 G4 E4 C4 D4 D4 D4 E4 C4 C4 D4 D4 D4 E4 F4 D4 D4 E4 E4 E4 F4 G4 G4 E4 F4 G4 E4 C4 D4 D4 D4 E4 C4", "4/4"),
     # Grün, grün, grün sind alle meine Kleider (de.wikipedia.org, its score, moved +5)
-    ("GRÜN GRÜN GRÜN", "C5 C5 D5 D5 B4 B4 A4 B4 C5 G4 C5 C5 D5 D5 B4 B4 A4 B4 C5 E5 E5 G5 F5 F5 D5 D5 D5 F5 E5 E5 C5 C5 D5 D5 B4 A4 B4 C5"),
+    ("GRÜN GRÜN GRÜN", "C5 C5 D5 D5 B4 B4 A4 B4 C5 G4 C5 C5 D5 D5 B4 B4 A4 B4 C5 E5 E5 G5 F5 F5 D5 D5 D5 F5 E5 E5 C5 C5 D5 D5 B4 A4 B4 C5", "2/4"),
     # Ich geh' mit meiner Laterne (de.wikipedia.org, its score)
-    ("LATERNE", "D4 G4 G4 B4 G4 B4 D5 B4 G4 A4 A4 A4 A4 B4 A4 G4 D4 G4 G4 B4 G4 B4 D5 B4 G4 A4 A4 A4 B4 A4 G4 B4 D5 B4 G4 B4 D5 B4 G4 G4 A4 A4 A4 A4 B4 A4 G4 B4 D5 B4 G4 B4 D5 B4 G4 G4 A4 A4 A4 A4 B4 A4 G4"),
+    ("LATERNE", "D4 G4 G4 B4 G4 B4 D5 B4 G4 A4 A4 A4 A4 B4 A4 G4 D4 G4 G4 B4 G4 B4 D5 B4 G4 A4 A4 A4 B4 A4 G4 B4 D5 B4 G4 B4 D5 B4 G4 G4 A4 A4 A4 A4 B4 A4 G4 B4 D5 B4 G4 B4 D5 B4 G4 G4 A4 A4 A4 A4 B4 A4 G4", "6/8"),
     # Hopp, hopp, hopp, Pferdchen, lauf Galopp (de2.wikipedia.org, its score, moved +5)
-    ("HOPP HOPP HOPP", "C5 E5 G5 G5 F5 E5 D5 C5 D5 D5 B4 G4 G5 G5 E5 C5 D5 D5 B4 G4 G5 G5 E5 C5 C5 D5 E5 F5 G5 G5 F5 E5 D5 C5"),
+    ("HOPP HOPP HOPP", "C5 E5 G5 G5 F5 E5 D5 C5 D5 D5 B4 G4 G5 G5 E5 C5 D5 D5 B4 G4 G5 G5 E5 C5 C5 D5 E5 F5 G5 G5 F5 E5 D5 C5", "2/4"),
     # Weißt du, wie viel Sternlein stehen (de.wikipedia.org, its score, moved +2)
-    ("STERNLEIN", "G4 A4 B4 B4 C5 A4 E5 D5 D5 B4 D5 D5 C5 C5 D5 C5 B4 G4 A4 B4 B4 C5 A4 E5 D5 D5 B4 D5 D5 C5 C5 D5 C5 B4 D5 B4 B4 A4 A4 E5 C5 C5 B4 B4 D5 B4 B4 A4 A4 E5 C5 C5 B4 B4 G4 A4 B4 B4 C5 A4 E5 D5 B4 D5 D5 C5 C5 D5 C5 B4"),
+    ("STERNLEIN", "G4 A4 B4 B4 C5 A4 E5 D5 D5 B4 D5 D5 C5 C5 D5 C5 B4 G4 A4 B4 B4 C5 A4 E5 D5 D5 B4 D5 D5 C5 C5 D5 C5 B4 D5 B4 B4 A4 A4 E5 C5 C5 B4 B4 D5 B4 B4 A4 A4 E5 C5 C5 B4 B4 G4 A4 B4 B4 C5 A4 E5 D5 B4 D5 D5 C5 C5 D5 C5 B4", "3/4"),
     # Guten Abend, gut' Nacht (Brahms) (de.wikipedia.org, its score, moved -3)
-    ("GUTEN ABEND", "E4 E4 G4 E4 E4 G4 E4 G4 C5 B4 A4 A4 G4 D4 E4 F4 D4 D4 E4 F4 D4 F4 B4 A4 G4 B4 C5 C4 C4 C5 A4 F4 G4 E4 C4 F4 G4 A4 E4 G4 C4 C4 C5 A4 F4 G4 E4 C4 F4 G4 F4 E4 D4 C4"),
+    ("GUTEN ABEND", "E4 E4 G4 E4 E4 G4 E4 G4 C5 B4 A4 A4 G4 D4 E4 F4 D4 D4 E4 F4 D4 F4 B4 A4 G4 B4 C5 C4 C4 C5 A4 F4 G4 E4 C4 F4 G4 A4 E4 G4 C4 C4 C5 A4 F4 G4 E4 C4 F4 G4 F4 E4 D4 C4", "3/4"),
     # Frère Jacques (de.wikipedia.org, its score, moved -2)
-    ("BRUDER JAKOB", "C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4 E4 F4 G4 G4 A4 G4 F4 E4 C4 G4 A4 G4 F4 E4 C4 C4 G3 C4 C4 G3 C4"),
-    ("ZUM GEBURTSTAG", "G3 G3 A3 G3 C4 B3 G3 G3 A3 G3 D4 C4 G3 G3 G4 E4 C4 B3 A3 F4 F4 E4 C4 D4 C4"),   # known everywhere (as kid.c's English list)
-    ("FREUDE", "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4"),   # known everywhere (as kid.c's English list)
+    ("BRUDER JAKOB", "C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4 E4 F4 G4 G4 A4 G4 F4 E4 C4 G4 A4 G4 F4 E4 C4 C4 G3 C4 C4 G3 C4", "4/4"),
+    ("ZUM GEBURTSTAG", "G3 G3 A3 G3 C4 B3 G3 G3 A3 G3 D4 C4 G3 G3 G4 E4 C4 B3 A3 F4 F4 E4 C4 D4 C4", "3/4"),   # known everywhere (as kid.c's English list)
+    ("FREUDE", "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4", "4/4"),   # known everywhere (as kid.c's English list)
     # O Tannenbaum (de.wikipedia.org, its score, moved -7)
-    ("O TANNENBAUM", "G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4 G4 G4 E4 A4 G4 G4 F4 F4 F4 F4 D4 G4 F4 F4 E4 E4 G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4"),
+    ("O TANNENBAUM", "G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4 G4 G4 E4 A4 G4 G4 F4 F4 F4 F4 D4 G4 F4 F4 E4 E4 G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4", "3/4"),
     # Stille Nacht, heilige Nacht (de.wikipedia.org, its score, moved -2)
-    ("STILLE NACHT", "G4 A4 G4 E4 G4 A4 G4 E4 D5 CS5 D5 B4 C5 B4 C5 G4 A4 A4 C5 B4 A4 G4 A4 G4 E4 A4 A4 C5 B4 A4 G4 A4 G4 E4 B4 B4 B4 D5 C5 B4 C5 E5 C5 G4 E4 G4 F4 D4 C4"),
+    ("STILLE NACHT", "G4 A4 G4 E4 G4 A4 G4 E4 D5 CS5 D5 B4 C5 B4 C5 G4 A4 A4 C5 B4 A4 G4 A4 G4 E4 A4 A4 C5 B4 A4 G4 A4 G4 E4 B4 B4 B4 D5 C5 B4 C5 E5 C5 G4 E4 G4 F4 D4 C4", "6/8"),
     # Für Elise (Beethoven) (en.wikipedia.org, its score: bars 1 to 5, then 6 to 8, the end of the phrase, as bars 2 and 3
     # with the last notes E4 C5 B4 A4; the right hand only)
-    ("FÜR ELISE", "E5 DS5 E5 DS5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 GS4 B4 C5 E4 E5 DS5 E5 DS5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 C5 B4 A4"),
+    ("FÜR ELISE", "E5 DS5 E5 DS5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 GS4 B4 C5 E4 E5 DS5 E5 DS5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 C5 B4 A4", "3/8"),
 ]

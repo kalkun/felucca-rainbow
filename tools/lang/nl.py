@@ -117,18 +117,18 @@ SONG_PICS = {
 SOLFA_SONGS = []
 SONGS = [
     # Frère Jacques (Vader Jacob) (fr.wikipedia.org, its score)
-    ("VADER JACOB", "G4 A4 B4 G4 G4 A4 B4 G4 B4 C5 D5 B4 C5 D5 D5 E5 D5 C5 B4 G4 D5 E5 D5 C5 B4 G4 G4 D4 G4 G4 D4 G4"),
+    ("VADER JACOB", "G4 A4 B4 G4 G4 A4 B4 G4 B4 C5 D5 B4 C5 D5 D5 E5 D5 C5 B4 G4 D5 E5 D5 C5 B4 G4 G4 D4 G4 G4 D4 G4", "4/4"),
     # Lang zal hij leven (other.wikipedia.org, its score, moved +2)
-    ("LANG ZAL HIJ", "G4 G4 G4 G4 D4 B4 B4 B4 B4 G4 D5 D5 D5 E5 D5 C5 B4 A4 A4 A4 D5 C5 B4 C5 D5 E5 C5 B4 A4 G4"),
-    ("KORTJAKJE", "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4"),   # known everywhere (as kid.c's English list)
+    ("LANG ZAL HIJ", "G4 G4 G4 G4 D4 B4 B4 B4 B4 G4 D5 D5 D5 E5 D5 C5 B4 A4 A4 A4 D5 C5 B4 C5 D5 E5 C5 B4 A4 G4", "4/4"),
+    ("KORTJAKJE", "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4", "4/4"),   # known everywhere (as kid.c's English list)
     # Schlaf, Kindlein, schlaf (Slaap, kindje, slaap) (de.wikipedia.org, its score, moved +2)
-    ("SLAAP KINDJE", "B4 A4 A4 G4 G4 B4 D5 D5 C5 C5 B4 B4 C5 C5 A4 A4 D5 D5 B4 B4 C5 C5 A4 A4 D5 D5 B4 C5 A4 A4 G4"),
+    ("SLAAP KINDJE", "B4 A4 A4 G4 G4 B4 D5 D5 C5 C5 B4 B4 C5 C5 A4 A4 D5 D5 B4 B4 C5 C5 A4 A4 D5 D5 B4 C5 A4 A4 G4", "2/4"),
     # Hopp, hopp, hopp, Pferdchen (Hop, hop, hop, paardje) (de2.wikipedia.org, its score, moved +5)
-    ("HOP HOP HOP", "C5 E5 G5 G5 F5 E5 D5 C5 D5 D5 B4 G4 G5 G5 E5 C5 D5 D5 B4 G4 G5 G5 E5 C5 C5 D5 E5 F5 G5 G5 F5 E5 D5 C5"),
+    ("HOP HOP HOP", "C5 E5 G5 G5 F5 E5 D5 C5 D5 D5 B4 G4 G5 G5 E5 C5 D5 D5 B4 G4 G5 G5 E5 C5 C5 D5 E5 F5 G5 G5 F5 E5 D5 C5", "2/4"),
     # O Tannenbaum (O denneboom) (de.wikipedia.org, its score, moved -7)
-    ("O DENNENBOOM", "G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4 G4 G4 E4 A4 G4 G4 F4 F4 F4 F4 D4 G4 F4 F4 E4 E4 G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4"),
-    ("ODE VREUGDE", "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4"),   # known everywhere (as kid.c's English list)
-    ("JINGLE BELLS", "E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 E4 G4 G4 F4 D4 C4"),   # known everywhere (as kid.c's English list)
+    ("O DENNENBOOM", "G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4 G4 G4 E4 A4 G4 G4 F4 F4 F4 F4 D4 G4 F4 F4 E4 E4 G3 C4 C4 C4 D4 E4 E4 E4 E4 D4 E4 F4 B3 D4 C4", "3/4"),
+    ("ODE VREUGDE", "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4", "4/4"),   # known everywhere (as kid.c's English list)
+    ("JINGLE BELLS", "E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 E4 G4 G4 F4 D4 C4", "4/4"),   # known everywhere (as kid.c's English list)
     # Stille Nacht, heilige Nacht (de.wikipedia.org, its score, moved -2)
-    ("STILLE NACHT", "G4 A4 G4 E4 G4 A4 G4 E4 D5 CS5 D5 B4 C5 B4 C5 G4 A4 A4 C5 B4 A4 G4 A4 G4 E4 A4 A4 C5 B4 A4 G4 A4 G4 E4 B4 B4 B4 D5 C5 B4 C5 E5 C5 G4 E4 G4 F4 D4 C4"),
+    ("STILLE NACHT", "G4 A4 G4 E4 G4 A4 G4 E4 D5 CS5 D5 B4 C5 B4 C5 G4 A4 A4 C5 B4 A4 G4 A4 G4 E4 A4 A4 C5 B4 A4 G4 A4 G4 E4 B4 B4 B4 D5 C5 B4 C5 E5 C5 G4 E4 G4 F4 D4 C4", "6/8"),
 ]

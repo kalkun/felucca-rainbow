@@ -798,6 +798,86 @@ const tapB = (b) => { ex.web_buttons(1 << b); render(60); ex.web_buttons(0); ren
     check(`..and its picture at the band's left, there while it plays too (${inks()} colours)`, inks() >= 4);
     tapb(B.SEQ); render(200);
     check("..the next song: another picture", slot() !== pic1 && inks() >= 4);
+    /* the staff is the song: its notes all there from the start, 8 at a time, a dot over each one played, the window
+     * sliding with the next note third; at the end, no cheer (its last note rings), and the word YAY! over its last notes,
+     * all played. Then the song again from its start, to read: no key lights, the dots and the arrow still there. SEQ or
+     * ARP (the song before) starts a song with its keys lit; both, the same song again */
+    {
+      const s = ex.web_kid_fsong(), st = () => ex.web_kid_staff(), stars0 = ex.web_kid_stars();
+      let len = 0;
+      while (sk(s, len) !== 99) len++;
+      const shown = (st() >> 8) & 255, done0 = st() >> 16;
+      shot("follow_staff");
+      check(`FOLLOW: the staff shows the song before a key (${shown} notes, none played)`, (st() & 1) === 1 && shown === Math.min(8, len) && done0 === 0);
+      for (let j = 0; j < 3; j++) { ex.web_keys(1 << sk(s, j)); render(150); ex.web_keys(0); render(150); }
+      const w = [0, 1, 2].find((k) => k !== sk(s, 3));
+      ex.web_keys(1 << w); render(150); ex.web_keys(0); render(150);
+      while ((ex.web_now_ms() / 300) & 1) render(20);                       // (the arrow on: it blinks)
+      render(80);
+      shot("follow_staff3");
+      check(`..3 right keys and a wrong one: 2 played before the next, the window slid (${st() >> 16})`, st() >> 16 === (len > 8 ? 2 : 3) && ((st() >> 8) & 255) === Math.min(8, len));
+      render(8000);
+      check("..and it stays with no key (8 s)", (st() & 1) === 1);
+      for (let j = 3; j < len; j++) { ex.web_keys(1 << sk(s, j)); render(150); ex.web_keys(0); render(150); }
+      render(300);
+      const last = Math.min(8, len), lit = (k) => ((ex.web_lit_keys() >> k) & 1) === 1, yay = () => bandHas(col(56, 170, 80));
+      const play = (j) => { ex.web_keys(1 << sk(s, j)); render(150); ex.web_keys(0); render(150); };
+      check("FOLLOW: the whole song, and no cheer", ex.web_kid_cheer() === 0);
+      render(1000);
+      shot("follow_staff_end");
+      check(`..its last notes are there, all played (${(st() >> 8) & 255} notes, ${st() >> 16} played), and YAY!`,
+            (st() & 1) === 1 && ((st() >> 8) & 255) === last && st() >> 16 === last && yay());
+      render(8000);
+      while ((ex.web_now_ms() / 300) & 1) render(20);
+      render(80);
+      shot("follow_read");
+      check(`..then the song from its start, to read: its notes, none played, no key lit (${ex.web_lit_keys()})`,
+            (st() & 1) === 1 && ((st() >> 8) & 255) === last && st() >> 16 === 0 && ex.web_lit_keys() === 0 && !yay());
+      const word = () => { let h = 0; for (let y = 188; y < 238; y++) for (let x = 60; x < 236; x++) h = (h * 31 + px(x, y)) >>> 0; return h; };
+      const j2 = Array.from({ length: len }, (_, j) => j).find((j) => (sk(s, j) - sk(s, 0)) % 12 !== 0);   // (a note with another letter)
+      const read0 = word();
+      let dark = true, read2 = 0;
+      for (let j = 0; j < len - 1; j++) {
+        if (j === j2) { render(1200); read2 = word(); }
+        play(j);
+        dark = dark && ex.web_lit_keys() === 0;
+        if (j === 0) check(`..a right key: a dot over it (${st() >> 16})`, st() >> 16 === 1);
+      }
+      check("..no key lights all the way, the next note's letter in the band", dark && read0 !== read2);
+      ex.web_keys(1 << sk(s, len - 1)); render(1500);
+      check("..and YAY! at the end again, the last key still held", yay());
+      ex.web_keys(0); render(3000);
+      /* the third round: not even the next note's letter; the song's name, and the letter of a key only once it's pressed */
+      for (const n of ["third", "fourth"]) {
+        render(1200);
+        const name = word();
+        let same = name !== read0;
+        dark = ex.web_lit_keys() === 0 && st() >> 16 === 0;
+        if (n === "third") shot("follow_alone");
+        for (let j = 0; j < j2; j++) play(j);
+        render(1200);
+        same = same && word() === name;
+        ex.web_keys(1 << sk(s, j2)); render(150);
+        const pressed = word();
+        if (n === "third") shot("follow_alone_key");
+        ex.web_keys(0); render(1200);
+        check(`..the ${n} round: no key lit, no next letter, only a pressed key's`, dark && same && pressed !== name && word() === name && ex.web_lit_keys() === 0);
+        for (let j = j2 + 1; j < len; j++) play(j);
+        render(1000);
+        check(`..and YAY! at the end of the ${n} round`, yay());
+        render(3000);
+      }
+      play(0);
+      tapb(B.ARP); render(200);
+      check(`ARP: the song before (${ex.web_kid_fsong()}), its first key lit, and ARP lit`, ex.web_kid_fsong() === s - 1 && lit(sk(s - 1, 0)) && ((ex.web_lit_buttons() >> B.ARP) & 1) === 1);
+      tapb(B.SEQ); render(200);
+      check("..then SEQ: the same song from its start, its keys lit again", ex.web_kid_fsong() === s && lit(sk(s, 0)) && st() >> 16 === 0);
+      play(0);
+      ex.web_buttons((1 << B.ARP) | (1 << B.SEQ)); render(80); ex.web_buttons(0); render(200);
+      check("..SEQ and ARP together: the same", ex.web_kid_fsong() === s && lit(sk(s, 0)) && st() >> 16 === 0);
+      ex.web_kid_stars_set(stars0);                // (the song's star off again: the hat tests count on the stars before)
+      render(7000);
+    }
     /* u/comsK, u/Competitive_Tank_150: every version has all the songs, its own first, then the others with a flag */
     const n = ex.web_kid_nsongs();
     let f = 0;
@@ -814,6 +894,17 @@ const tapB = (b) => { ex.web_buttons(1 << b); render(60); ex.web_buttons(0); ren
     for (let j = f; j < n; j++) tapb(B.SEQ);
     render(200);
     check("..after the last song, the first again", ((ex.web_lit_keys() >> k0) & 1) === 1);
+    /* the Polish songs last, a press of ARP back from the first; the Norwegian ones right after the Danish */
+    const PL = 15, NO = 11, DK = 12, flags = Array.from({ length: n }, (_, j) => ex.web_kid_song_flag(j));
+    for (let j = 1; j <= 4; j++) {
+      tapb(B.ARP); render(200); shot(`follow_pl${j}`);
+      check(`ARP from the first song: a Polish one (song ${ex.web_kid_fsong() + 1})`, ex.web_kid_fsong() === n - j && flags[n - j] === PL && flagBox());
+    }
+    for (let j = 0; j < 4; j++) tapb(B.SEQ);
+    render(200);
+    check("..and SEQ back to the first", ex.web_kid_fsong() === 0);
+    const dk = flags.lastIndexOf(DK);
+    check("the Norwegian songs right after the Danish", !flags.includes(NO) || flags[dk < 0 ? f : dk + 1] === NO);
     /* u/recore_87: FAVORITES. HOME held 1 s: SEQ goes through every song, REC puts a heart on it (shown only then);
      * without HOME, SEQ goes through the hearted ones, and the hearts are kept over a power-off */
     const hstep = (b) => { ex.web_buttons((1 << B.HOME) | (1 << b)); render(80); ex.web_buttons(1 << B.HOME); render(150); };

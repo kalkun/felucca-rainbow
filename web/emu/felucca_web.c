@@ -541,6 +541,7 @@ EXPORT uint32_t web_kid_card(void) { return kf.card ? 1u + kid.mode : 0u; }   /*
 EXPORT uint32_t web_kid_knobs(void) { return kid.echo | (uint32_t)kid.wiggle << 8 | (uint32_t)kid.night << 16; }   /* (kid_test.mjs: KNOB 3, 4, 2) */
 EXPORT uint32_t web_kid_cheer(void) { return kid.cheer_n | ((uint32_t)kid.cheer_on << 8); }   /* (kid_test.mjs: the cheer's notes left, and sounding) */
 EXPORT uint32_t web_kid_friend(void) { return kid.fr; }
+EXPORT uint32_t web_kid_staff(void) { return kf.staff | (uint32_t)kid.st_n << 8 | (uint32_t)(uint8_t)kf.st_done << 16; }   /* (kid_test.mjs: the staff shown, its notes, FOLLOW's played) */
 EXPORT uint32_t web_kid_nf(void) { return kid_nf(); }                             /* (kid_test.mjs: the friends, the packs' too) */
 EXPORT uint32_t web_kid_pack_at(uint32_t k) { return SMP_USER_BASE + k * SMP_USER_SIZE; }   /* (.. where slot k is in web_nor) */
 EXPORT void web_kid_pack_scan(void) { kid_pack_scan(); }                         /* (.. after a pack is copied in) */

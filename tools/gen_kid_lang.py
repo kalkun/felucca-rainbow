@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ACCENTS = "ÁÀÂÃÇÉÊÍÓÔÕÚÈËÎÏÌÑÒÙÛÜÄÖÅÆØ"   # kid.c KID_FONT 37 .., bytes 0x80 .. 0x9A
+ACCENTS = "ÁÀÂÃÇÉÊÍÓÔÕÚÈËÎÏÌÑÒÙÛÜÄÖÅÆØŁŻ"   # kid.c kid_glyph_of, bytes 0x80 .. 0x9C
 SOLFA = {"do": 0, "re": 2, "mi": 4, "fa": 5, "sol": 7, "la": 9, "si": 11}
 KEYS = ["F3", "FS3", "G3", "GS3", "A3", "AS3", "B3", "C4", "CS4", "D4", "DS4", "E4", "F4", "FS4", "G4", "GS4", "A4",
         "AS4", "B4", "C5", "CS5", "D5", "DS5", "E5", "F5", "FS5", "G5"]   # kid.c K_*: key 0 is F3 (MIDI 53)
@@ -210,7 +210,17 @@ def note_keys(text):
     return keys
 
 
-def song_line(name, keys, pic, flag=None):
+def time_of(name, ts):
+    """a song's time signature, "3/4", as kid.c's KID_TIME(3, 4); None: not known yet (0, the staff shows none)"""
+    if ts is None:
+        return "0"
+    m = re.fullmatch(r"([1-9]|1[0-2])/(2|4|8)", ts or "")
+    if not m:
+        raise SystemExit(f"gen_kid_lang: {name}: {ts!r} is not a time signature (3/4, 6/8 ..)")
+    return f"KID_TIME({m[1]}, {m[2]})"
+
+
+def song_line(name, keys, ts, pic, flag=None):
     if not keys or min(keys) < 0 or max(keys) > 26:
         raise SystemExit(f"gen_kid_lang: {name}: a note off the keys (F3 .. G5)")
     toks = [f"K_{KEYS[k]}" for k in keys]
@@ -221,6 +231,11 @@ def song_line(name, keys, pic, flag=None):
             lines.append(line.rstrip())
             line = " " * len(head)
         line += t + " "
+    end = f", {time_of(name, ts)}"
+    if len(line) + len(end) + 1 > 116:
+        lines.append(line.rstrip())
+        line = " " * len(head)
+    line = line.rstrip() + end + " "
     end = f", KID_PIC_{re.sub(r'[^A-Z0-9]', '_', pic)}" if not pic.startswith("KID_PIC_") else ", " + pic
     end += f", KID_FLAG_{flag}" if flag else ""
     if len(line) + len(end) + 2 > 120:
@@ -233,14 +248,15 @@ def song_line(name, keys, pic, flag=None):
 # own, each other version's in this order, every tune once. A tune is known by its first 8 steps up or down (repeated
 # notes left out, so it's the same in any key and any rhythm); two songs of one version are always both kept. A tune
 # several versions have comes from its home (HOME), wherever that is in the order.
-ORDER = ["en", "es", "fr", "de", "it", "pt", "nl", "sv", "no", "da", "ja", "ru"]
+ORDER = ["en", "es", "fr", "de", "it", "pt", "nl", "sv", "da", "no", "ja", "ru", "pl"]   # (pl last: ARP from the first song)
+NEXT = {"da": "no"}                      # (a version whose own songs are followed by these: Danish, then Norwegian)
 HOME = {("en", "MARY"), ("en", "JINGLE BELLS"), ("en", "HAPPY BIRTHDAY"), ("fr", "VOUS DIRAI-JE"),
         ("fr", "FRÈRE JACQUES"), ("fr", "AU CLAIR"), ("fr", "SUR LE PONT"), ("de", "FREUDE"), ("de", "STILLE NACHT"),
         ("de", "O TANNENBAUM"), ("de", "HÄNSCHEN KLEIN"), ("de", "GUTEN ABEND"), ("de", "KUCKUCK"),
         ("de", "SUMM SUMM SUMM"), ("de", "HOPP HOPP HOPP")}
 EN_GB = {"HOT CROSS BUNS", "LONDON BRIDGE", "WE WISH YOU", "POP WEASEL", "HICKORY DOCK", "HUMPTY DUMPTY",
          "LAVENDER BLUE", "JOLLY FELLOW", "MULBERRY BUSH", "HEY DIDDLE", "MY BONNIE"}   # (English's songs from Britain; the rest: US)
-PLAIN = str.maketrans("ÁÀÂÃÄÅÇÉÊÈËÍÎÏÌÑÓÔÕÒÖØÚÙÛÜ", "AAAAAACEEEEIIIINOOOOOOUUUU")
+PLAIN = str.maketrans("ÁÀÂÃÄÅÇÉÊÈËÍÎÏÌÑÓÔÕÒÖØÚÙÛÜŁŻ", "AAAAAACEEEEIIIINOOOOOOUUUULZ")
 
 
 def tune(keys):
@@ -253,20 +269,20 @@ def tune(keys):
 
 
 def songs_of(code):
-    """a version's songs: (version, name as it shows anywhere but Japanese, keys, picture, flag, a shorter name for the
+    """a version's songs: (version, name as it shows anywhere but Japanese, keys, time signature, picture, flag, a shorter name for the
     versions with wider letters (Japanese), or None)"""
     if code == "en":
         src = (ROOT / "firmware" / "src" / "kid.c").read_text()
         i = src.index("static const kid_song_t KID_SONGS[] = {")
         body = src[i:src.index("\n};", i)]
-        return [("en", m[1], [KEYS.index(t[2:]) for t in m[2].split()], "KID_PIC_" + m[3], "GB" if m[1] in EN_GB else "US",
-                 None)
-                for m in re.finditer(r'\{"([^"]+)",((?:\s*K_\w+)+),\s*KID_PIC_(\w+)\}', body)]
+        return [("en", m[1], [KEYS.index(t[2:]) for t in m[2].split()], f"{m[3]}/{m[4]}", "KID_PIC_" + m[5],
+                 "GB" if m[1] in EN_GB else "US", None)
+                for m in re.finditer(r'\{"([^"]+)",((?:\s*K_\w+)+),\s*KID_TIME\((\d+), (\d+)\),\s*KID_PIC_(\w+)\}', body)]
     m = load(code)
     pics, flags, latin, short = m.SONG_PICS, getattr(m, "FLAGS", {}), getattr(m, "LATIN", {}), getattr(m, "SHORT", {})
-    return [(code, latin.get(n, n), solfa_keys(t, sh), pics[n], flags.get(n, m.FLAG), short.get(n))
-            for n, sh, _, t in m.SOLFA_SONGS] + \
-           [(code, latin.get(n, n), note_keys(t), pics[n], flags.get(n, m.FLAG), short.get(n)) for n, t in m.SONGS]
+    return [(code, latin.get(n, n), solfa_keys(t, sh), ts, pics[n], flags.get(n, m.FLAG), short.get(n))
+            for n, sh, _, t, ts in [(*x, None)[:5] for x in m.SOLFA_SONGS]] + \
+           [(code, latin.get(n, n), note_keys(t), ts, pics[n], flags.get(n, m.FLAG), short.get(n)) for n, t, ts in m.SONGS]
 
 
 def band_fits(name):
@@ -285,12 +301,12 @@ def band_fits(name):
 def world(code):
     """the song lines after a version's own: every other version's, each tune once"""
     own = songs_of(code)
-    lists = {c: songs_of(c) for c in ORDER if c != code}
+    lists = {c: songs_of(c) for c in sorted(ORDER, key=lambda c: c != NEXT.get(code)) if c != code}
     homes = [(c, tune(k)) for c in lists for c2, n, k, *_ in lists[c] if (c2, n) in HOME]
     seen = [(code, tune(k)) for _, _, k, *_ in own]
     lines = []
     for c, songs in lists.items():
-        for _, name, keys, pic, flag, short in songs:
+        for _, name, keys, ts, pic, flag, short in songs:
             t = tune(keys)
             if any(c2 != c and t2 == t for c2, t2 in seen):
                 continue                                   # (a tune already there)
@@ -303,7 +319,7 @@ def world(code):
                 name = short
             if not band_fits(name):
                 raise SystemExit(f"gen_kid_lang: {code}: {c}'s song {name!r} is too long for the band")
-            lines.append(song_line(name, keys, pic, flag))
+            lines.append(song_line(name, keys, ts, pic, flag))
     return lines
 
 
@@ -336,8 +352,9 @@ def main(code, out):
             raise SystemExit(f"gen_kid_lang: {code}: the song {n!r} needs a friend's picture in SONG_PICS ({pics.get(n)!r})")
     if len(set(pics[n] for n, *_ in L.SOLFA_SONGS + L.SONGS)) < len(L.SOLFA_SONGS + L.SONGS):
         raise SystemExit(f"gen_kid_lang: {code}: two songs with the same picture")
-    songs = [song_line(n, solfa_keys(t, sh), pics[n]) for n, sh, _, t in L.SOLFA_SONGS] + \
-            [song_line(n, note_keys(t), pics[n]) for n, t in L.SONGS]
+    songs = [song_line(n, solfa_keys(t, sh), ts, pics[n])
+             for n, sh, _, t, ts in [(*x, None)[:5] for x in L.SOLFA_SONGS]] + \
+            [song_line(n, note_keys(t), ts, pics[n]) for n, t, ts in L.SONGS]
     own = len(songs)
     songs += ["    /* then every other version's songs, each tune once, with its flag */"] + world(code)
     for n, *_ in L.SOLFA_SONGS + L.SONGS:

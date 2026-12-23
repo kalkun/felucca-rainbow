@@ -144,44 +144,44 @@ SONG_PICS = {
 SOLFA_SONGS = []
 SONGS = [
     # きらきら星 (probe_ja.wikipedia.org, its score)
-    ("きらきらぼし", "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4"),
+    ("きらきらぼし", "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4", "4/4"),
     # Hänschen klein (ちょうちょう) (de.wikipedia.org, its score, moved +2)
-    ("ちょうちょう", "D5 B4 B4 C5 A4 A4 G4 A4 B4 C5 D5 D5 D5 D5 B4 B4 C5 A4 A4 G4 B4 D5 D5 G4 A4 A4 A4 A4 A4 B4 C5 B4 B4 B4 B4 B4 C5 D5 D5 B4 B4 C5 A4 A4 G4 B4 D5 D5 G4"),
+    ("ちょうちょう", "D5 B4 B4 C5 A4 A4 G4 A4 B4 C5 D5 D5 D5 D5 B4 B4 C5 A4 A4 G4 B4 D5 D5 G4 A4 A4 A4 A4 A4 B4 C5 B4 B4 B4 B4 B4 C5 D5 D5 B4 B4 C5 A4 A4 G4 B4 D5 D5 G4", "2/4"),
     # ぶんぶんぶん (probe_ja.wikipedia.org, its score)
-    ("ぶんぶんぶん", "D5 C5 B4 A4 B4 C5 A4 G4 B4 C5 D5 B4 A4 B4 C5 A4 B4 C5 D5 B4 A4 B4 C5 A4 D5 C5 B4 A4 B4 C5 A4 G4"),
+    ("ぶんぶんぶん", "D5 C5 B4 A4 B4 C5 A4 G4 B4 C5 D5 B4 A4 B4 C5 A4 B4 C5 D5 B4 A4 B4 C5 A4 D5 C5 B4 A4 B4 C5 A4 G4", "2/4"),
     # Kuckuck, Kuckuck, ruft's aus dem Wald (かっこう) (de.wikipedia.org, its score)
-    ("かっこう", "D5 B4 D5 B4 A4 G4 A4 G4 A4 A4 B4 C5 A4 B4 B4 C5 D5 B4 D5 B4 D5 B4 C5 B4 A4 G4"),
+    ("かっこう", "D5 B4 D5 B4 A4 G4 A4 G4 A4 A4 B4 C5 A4 B4 B4 C5 D5 B4 D5 B4 D5 B4 C5 B4 A4 G4", "3/4"),
     # むすんでひらいて (probe_ja.wikipedia.org, its score)
-    ("むすんで ひらいて", "E4 E4 D4 C4 C4 D4 D4 E4 D4 C4 G4 G4 F4 E4 E4 D4 C4 D4 E4 C4 E4 E4 F4 G4 G4 A4 A4 G4 F4 E4 E4 E4 F4 G4 G4 A4 A4 G4 E4 E4 D4 C4 C4 D4 D4 E4 D4 C4 G4 G4 F4 E4 E4 D4 C4 D4 E4 C4"),
+    ("むすんで ひらいて", "E4 E4 D4 C4 C4 D4 D4 E4 D4 C4 G4 G4 F4 E4 E4 D4 C4 D4 E4 C4 E4 E4 F4 G4 G4 A4 A4 G4 F4 E4 E4 E4 F4 G4 G4 A4 A4 G4 E4 E4 D4 C4 C4 D4 D4 E4 D4 C4 G4 G4 F4 E4 E4 D4 C4 D4 E4 C4", "4/4"),
     # メリーさんのひつじ (probe_ja.wikipedia.org, its score)
-    ("メリーさん", "E4 D4 C4 D4 E4 E4 E4 D4 D4 D4 E4 G4 G4 E4 D4 C4 D4 E4 E4 E4 D4 D4 E4 D4 C4"),
+    ("メリーさん", "E4 D4 C4 D4 E4 E4 E4 D4 D4 D4 E4 G4 G4 E4 D4 C4 D4 E4 E4 E4 D4 D4 E4 D4 C4", "4/4"),
     # 大きな栗の木の下で (probe_ja.wikipedia.org, its score)
-    ("おおきな くりのき", "C4 C4 D4 E4 E4 G4 E4 E4 D4 D4 C4 E4 E4 F4 G4 C5 A4 C5 G4 C5 C5 B4 G4 A4 A4 A4 A4 G4 C4 C4 D4 E4 E4 G4 E4 E4 D4 D4 C4"),
+    ("おおきな くりのき", "C4 C4 D4 E4 E4 G4 E4 E4 D4 D4 C4 E4 E4 F4 G4 C5 A4 C5 G4 C5 C5 B4 G4 A4 A4 A4 A4 G4 C4 C4 D4 E4 E4 G4 E4 E4 D4 D4 C4", "2/4"),
     # 春が来た (岡野貞一) (probe_ja.wikipedia.org, its score)
-    ("はるが きた", "G4 E4 F4 G4 A4 G4 E4 F4 G4 C5 A4 G4 E4 C4 D4 G4 A4 G4 E4 G4 C5 D5 C5 A4 C5 G4 E5 D5 G4 C5"),
+    ("はるが きた", "G4 E4 F4 G4 A4 G4 E4 F4 G4 C5 A4 G4 E4 C4 D4 G4 A4 G4 E4 G4 C5 D5 C5 A4 C5 G4 E5 D5 G4 C5", "4/4"),
     # かたつむり (童謡) (probe_ja.wikipedia.org, its score)
-    ("かたつむり", "G4 G4 G4 E4 C4 C4 C4 D4 E4 E4 D4 C4 D4 E4 F4 G4 A4 G4 G4 G4 E4 D4 D4 C4 D4 E4 G4 C5 C5 G4 E4 G4 G4 E4 C4 E4 E4 D4 C4"),
+    ("かたつむり", "G4 G4 G4 E4 C4 C4 C4 D4 E4 E4 D4 C4 D4 E4 F4 G4 A4 G4 G4 G4 E4 D4 D4 C4 D4 E4 G4 C5 C5 G4 E4 G4 G4 E4 C4 E4 E4 D4 C4", "4/4"),
     # 通りゃんせ (probe_ja.wikipedia.org, its score, moved -5)
-    ("とおりゃんせ", "E4 E4 D4 E4 E4 D4 B3 F4 F4 F4 A4 F4 E4 F4 E4 D4 D4 E4 F4 F4 A4 F4 E4 F4 E4 D4 D4 E4 C4 C4 E4 C4 B3 C4 B3 A3 A3 B3 C4 C4 C4 E4 E4 C4 B3 C4 B3 A3 A3 B3 F4 F4 F4 F4 A4 A4 F4 E4 F4 E4 D4 D4 E4 C4 C4 C4 C4 C4 E4 C4 B3 C4 B3 A3 A3 B3 E4 E4 E4 E4 E4 E4 D4 E4 E4 E4 D4 A3 A3 B3 A3 B3 C4 D4 E4 F4 E4 F4 A4 B4 A4 F4 E4 E4 D4 E4"),
+    ("とおりゃんせ", "E4 E4 D4 E4 E4 D4 B3 F4 F4 F4 A4 F4 E4 F4 E4 D4 D4 E4 F4 F4 A4 F4 E4 F4 E4 D4 D4 E4 C4 C4 E4 C4 B3 C4 B3 A3 A3 B3 C4 C4 C4 E4 E4 C4 B3 C4 B3 A3 A3 B3 F4 F4 F4 F4 A4 A4 F4 E4 F4 E4 D4 D4 E4 C4 C4 C4 C4 C4 E4 C4 B3 C4 B3 A3 A3 B3 E4 E4 E4 E4 E4 E4 D4 E4 E4 E4 D4 A3 A3 B3 A3 B3 C4 D4 E4 F4 E4 F4 A4 B4 A4 F4 E4 E4 D4 E4", "4/4"),
     # 江戸子守唄 (probe_ja.wikipedia.org, its score)
-    ("こもりうた", "F4 F4 F4 E4 F4 A4 F4 E4 C4 E4 F4 A4 F4 A4 E4 A3 A3 B3 A3 B3 C4 E4 F4 E4 A3 B3 C4 A3 B3"),
+    ("こもりうた", "F4 F4 F4 E4 F4 A4 F4 E4 C4 E4 F4 A4 F4 A4 E4 A3 A3 B3 A3 B3 C4 E4 F4 E4 A3 B3 C4 A3 B3", "4/4"),
     # 七つの子 (本居長世) (probe_ja.wikipedia.org, its score)
-    ("ななつのこ", "B4 A4 G4 A4 B4 G4 E4 G4 D4 E4 D4 B3 D4 E4 G4 A4 B4 C5 D5 B4 D5 E5 D5 B4 G4 A4 A4 B4 G4 E4 D4 G4 A4 A4 A4 A4 A4 A4 B4 C5 B4 A4 A4 A4 B4 E4 D4 D4 D4 G4 G4 G4 A4 B4 C5 E4 G4 A4 B4 A4 G4 A4 B4 G4 E4 G4 D4 E4 D4 B3 D4 E4 G4 A4 B4 C5 D5 B4 D5 E5 D5 B4 G4 A4 B4 G4 E4 D4 G4"),
+    ("ななつのこ", "B4 A4 G4 A4 B4 G4 E4 G4 D4 E4 D4 B3 D4 E4 G4 A4 B4 C5 D5 B4 D5 E5 D5 B4 G4 A4 A4 B4 G4 E4 D4 G4 A4 A4 A4 A4 A4 A4 B4 C5 B4 A4 A4 A4 B4 E4 D4 D4 D4 G4 G4 G4 A4 B4 C5 E4 G4 A4 B4 A4 G4 A4 B4 G4 E4 G4 D4 E4 D4 B3 D4 E4 G4 A4 B4 C5 D5 B4 D5 E5 D5 B4 G4 A4 B4 G4 E4 D4 G4", "4/4"),
     # 赤とんぼ (山田耕筰) (probe_ja.wikipedia.org, its score)
-    ("あかとんぼ", "C4 F4 F4 G4 A4 C5 F5 D5 C5 D5 F4 F4 G4 A4 A4 D5 C5 D5 F5 D5 C5 D5 C5 A4 C5 A4 F4 A4 G4 F4 F4"),
+    ("あかとんぼ", "C4 F4 F4 G4 A4 C5 F5 D5 C5 D5 F4 F4 G4 A4 A4 D5 C5 D5 F5 D5 C5 D5 C5 A4 C5 A4 F4 A4 G4 F4 F4", "3/4"),
     # 雪 (童謡) (probe_ja.wikipedia.org, its score, moved +2)
-    ("ゆき", "D5 E5 D5 E5 D5 B4 B4 C5 B4 C5 B4 G4 B4 G4 A4 B4 G4 A4 B4 C5 D5 D5 A4 B4 A4 D5 E5 D5 E5 D5 D5 B4 B4 B4 C5 B4 C5 B4 B4 G4 E5 D5 B4 D5 D5 B4 G4 B4 B4 A4 A4 G4"),
+    ("ゆき", "D5 E5 D5 E5 D5 B4 B4 C5 B4 C5 B4 G4 B4 G4 A4 B4 G4 A4 B4 C5 D5 D5 A4 B4 A4 D5 E5 D5 E5 D5 D5 B4 B4 B4 C5 B4 C5 B4 B4 G4 E5 D5 B4 D5 D5 B4 G4 B4 B4 A4 A4 G4", "2/4"),
     # 夕焼小焼 (草川信) (probe_ja.wikipedia.org, its score)
-    ("ゆうやけ こやけ", "G4 G4 A4 G4 G4 G4 E4 C4 C4 D4 E4 D4 E4 E4 G4 A4 C5 C5 A4 G4 G4 A4 G4 C5 C5 D5 C5 A4 C5 C5 G4 G4 A4 G4 A4 G4 E4 G4 E4 D4 C4 D4 D4 C4 D4 E4 G4 A4 G4 C5"),
+    ("ゆうやけ こやけ", "G4 G4 A4 G4 G4 G4 E4 C4 C4 D4 E4 D4 E4 E4 G4 A4 C5 C5 A4 G4 G4 A4 G4 C5 C5 D5 C5 A4 C5 C5 G4 G4 A4 G4 A4 G4 E4 G4 E4 D4 C4 D4 D4 C4 D4 E4 G4 A4 G4 C5", "4/4"),
     # ずいずいずっころばし (probe_ja.wikipedia.org, its score, moved +5)
-    ("ずいずい", "D5 E5 F5 F5 E5 E5 E5 D5 D5 D5 E5 F5 F5 E5 D5 D5 AS4 A4 D5 D5 E5 E5 A4 F5 E5 D5 D5 E5 D5 E5 D5 B4 B4 B4 E5 E5 E5 E5 E5 E5 FS5 FS5 E5 E5 D5 D5 E5 E5 D5 E5 D5 E5 D5 E5 D5 D5 D5 D5 D5 D5 D5 E5 D5 D5 D5 D5 D5 D5 D5 E5 F5 F5 E5 F5 E5 D5 E5 E5 D5 D5 D5 D5 D5 D5 D5 E5 D5 D5 D5 D5 D5 D5 E5 D5 E5"),
+    ("ずいずい", "D5 E5 F5 F5 E5 E5 E5 D5 D5 D5 E5 F5 F5 E5 D5 D5 AS4 A4 D5 D5 E5 E5 A4 F5 E5 D5 D5 E5 D5 E5 D5 B4 B4 B4 E5 E5 E5 E5 E5 E5 FS5 FS5 E5 E5 D5 D5 E5 E5 D5 E5 D5 E5 D5 E5 D5 D5 D5 D5 D5 D5 D5 E5 D5 D5 D5 D5 D5 D5 D5 E5 F5 F5 E5 F5 E5 D5 E5 E5 D5 D5 D5 D5 D5 D5 D5 E5 D5 D5 D5 D5 D5 D5 E5 D5 E5", "2/4"),
     # かごめかごめ (probe_ja.wikipedia.org, its score)
-    ("かごめ かごめ", "A4 A4 B4 A4 A4 A4 A4 A4 A4 A4 G4 G4 A4 A4 G4 E4 A4 G4 A4 G4 A4 A4 G4 E4 A4 A4 A4 B4 A4 A4 A4 A4 G4 G4 A4 G4 G4 A4 A4 G4 E4 A4 A4 A4 A4 A4 B4 A4 G4 A4"),
+    ("かごめ かごめ", "A4 A4 B4 A4 A4 A4 A4 A4 A4 A4 G4 G4 A4 A4 G4 E4 A4 G4 A4 G4 A4 A4 G4 E4 A4 A4 A4 B4 A4 A4 A4 A4 G4 G4 A4 G4 G4 A4 A4 G4 E4 A4 A4 A4 A4 A4 B4 A4 G4 A4", "2/4"),
     # あめふり (中山晋平) (probe_ja.wikipedia.org, its score)
-    ("あめふり", "C4 C4 C4 D4 E4 D4 G4 E4 C5 A4 G4 E4 G4 C4 C4 C4 D4 E4 G4 A4 A4 E4 E4 E4 D4 C4 C5 A4 C5 A4 G4 E4 G4 E4 G4 C5 C5"),
-    ("たんじょうび", "G3 G3 A3 G3 C4 B3 G3 G3 A3 G3 D4 C4 G3 G3 G4 E4 C4 B3 A3 F4 F4 E4 C4 D4 C4"),   # known everywhere (as kid.c's English list)
-    ("よろこびの うた", "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4"),   # known everywhere (as kid.c's English list)
-    ("ジングルベル", "E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 E4 G4 G4 F4 D4 C4"),   # known everywhere (as kid.c's English list)
+    ("あめふり", "C4 C4 C4 D4 E4 D4 G4 E4 C5 A4 G4 E4 G4 C4 C4 C4 D4 E4 G4 A4 A4 E4 E4 E4 D4 C4 C5 A4 C5 A4 G4 E4 G4 E4 G4 C5 C5", "2/4"),
+    ("たんじょうび", "G3 G3 A3 G3 C4 B3 G3 G3 A3 G3 D4 C4 G3 G3 G4 E4 C4 B3 A3 F4 F4 E4 C4 D4 C4", "3/4"),   # known everywhere (as kid.c's English list)
+    ("よろこびの うた", "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4", "4/4"),   # known everywhere (as kid.c's English list)
+    ("ジングルベル", "E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 E4 G4 G4 F4 D4 C4", "4/4"),   # known everywhere (as kid.c's English list)
     # Stille Nacht, heilige Nacht (きよしこの夜) (de.wikipedia.org, its score, moved -2)
-    ("きよしこのよる", "G4 A4 G4 E4 G4 A4 G4 E4 D5 CS5 D5 B4 C5 B4 C5 G4 A4 A4 C5 B4 A4 G4 A4 G4 E4 A4 A4 C5 B4 A4 G4 A4 G4 E4 B4 B4 B4 D5 C5 B4 C5 E5 C5 G4 E4 G4 F4 D4 C4"),
+    ("きよしこのよる", "G4 A4 G4 E4 G4 A4 G4 E4 D5 CS5 D5 B4 C5 B4 C5 G4 A4 A4 C5 B4 A4 G4 A4 G4 E4 A4 A4 C5 B4 A4 G4 A4 G4 E4 B4 B4 B4 D5 C5 B4 C5 E5 C5 G4 E4 G4 F4 D4 C4", "6/8"),
 ]
